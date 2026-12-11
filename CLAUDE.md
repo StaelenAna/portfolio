@@ -38,6 +38,9 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
   - `js/etude-de-cas.js` : sommaire (repliable en mobile, partie en cours) et carrousels d'écrans
   - `js/articles.js` : filtres par thème de la page « Articles et talks »
   - `images/` : images et icônes exportées de Figma (`images/cea/`, `images/biocoop/` et `images/veolia/` pour les études de cas, `images/articles/` pour les visuels des articles)
+  - `favicon.ico`, `images/favicon.png`, `images/apple-touch-icon.png` : l'icône du site (« A » orchidée sur fond aubergine)
+  - `images/partage/` : les images d'aperçu (1200 × 630) affichées quand on partage une page sur LinkedIn ou dans une messagerie
+  - `cv-anaelle-staelen.pdf` : le CV
 - Noms des classes CSS en français, au format `bloc__element--variante` (ex. `carte-projet__titre`).
 
 ## Règles de design (issues du fichier Figma)
@@ -62,6 +65,7 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Respecte les espacements de la maquette au pixel près (padding, gap).
 
 ### Images
+- Poids : une image ne dépasse pas 2 fois sa taille d'affichage. Photo avec transparence en WebP, autres images en JPEG (pas de PNG lourd).
 - Les images viennent de Figma (outil `download_assets` / `get_design_context`), téléchargées dans `images/`. Ne jamais laisser de lien temporaire `figma.com/api/mcp/asset/…` dans le code.
 - Images décoratives : `alt=""`. Photo et images porteuses de sens : un `alt` descriptif.
 
@@ -81,11 +85,18 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
   - Tableau « Indicateurs à suivre » : un vrai `<table>` (un `<tbody>` par objectif), réorganisé en groupes en mobile.
 - Hiérarchie des titres : un seul `<h1>` par page, puis `<h2>` par section, `<h3>` dans les cartes.
 
+## Adresse du site et partage
+
+- Le site est en ligne sur https://portfolio-0ac3.netlify.app (Netlify, branche `main`).
+- Chaque page a dans son `<head>` : favicon, adresse officielle (`canonical`) et balises d'aperçu de partage (`og:…`). Les adresses y sont complètes : **si l'adresse du site change, la remplacer dans toutes les pages.**
+- Une nouvelle page doit recevoir ces mêmes balises et sa propre image dans `images/partage/`.
+
 ## Vérifier son travail
 
 - Comparer la page avec la maquette Figma en **1440 px** et en **390 px** (et vérifier aussi 1024 px et 768 px).
 - Pas de défilement horizontal, pas d'erreur dans la console.
 - Tester les menus au clavier (Tab, Entrée, Échap).
+- Audit Lighthouse (performance, accessibilité, bonnes pratiques, SEO) : viser 90 ou plus partout.
 
 ## Reste à faire (repéré par `À FAIRE` dans le code)
 

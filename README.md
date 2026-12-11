@@ -8,6 +8,8 @@ Ouvre le fichier `index.html` dans ton navigateur (double-clic dessus).
 
 ## Mise en ligne (Netlify)
 
+Adresse : https://portfolio-0ac3.netlify.app
+
 Pas de commande de build. Dossier publié : la racine du dépôt (`.`). Ces réglages sont dans `netlify.toml`.
 
 ## Organisation
@@ -27,6 +29,8 @@ Pas de commande de build. Dossier publié : la racine du dépôt (`.`). Ces rég
 | `js/etude-de-cas.js` | Sommaire et carrousels des études de cas |
 | `js/articles.js` | Filtres de la page Articles et talks |
 | `images/` | Images et icônes exportées de Figma |
+| `images/partage/` | Images d'aperçu pour le partage (LinkedIn…) |
+| `favicon.ico` | Icône du site dans l'onglet du navigateur |
 | `cv-anaelle-staelen.pdf` | Le CV (s'ouvre dans un nouvel onglet) |
 | `netlify.toml` | Réglages de l'hébergement Netlify |
 | `CLAUDE.md` | Règles du projet pour Claude |

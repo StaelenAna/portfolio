@@ -6,6 +6,30 @@
   <title>Anaëlle Staelen, product designer à Paris</title>
   <meta name="description" content="Portfolio d'Anaëlle Staelen, product designer à Paris : 6 ans de produit, des interfaces intuitives qui simplifient la vie de tous.">
 
+  <!-- Adresse officielle de la page (évite les doublons dans Google).
+       Si l'adresse du site change, remplacer « https://portfolio-0ac3.netlify.app » dans toutes les pages. -->
+  <link rel="canonical" href="https://portfolio-0ac3.netlify.app/">
+
+  <!-- Favicon : la petite icône dans l'onglet du navigateur -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Couleur de la barre du navigateur sur mobile (aubergine, --figue-aubergine) -->
+  <meta name="theme-color" content="#462639">
+
+  <!-- Aperçu quand on partage le lien (LinkedIn, messageries…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anaëlle Staelen, product designer">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Anaëlle Staelen, product designer à Paris">
+  <meta property="og:description" content="Portfolio d'Anaëlle Staelen, product designer à Paris : 6 ans de produit, des interfaces intuitives qui simplifient la vie de tous.">
+  <meta property="og:url" content="https://portfolio-0ac3.netlify.app/">
+  <meta property="og:image" content="https://portfolio-0ac3.netlify.app/images/partage/partage-accueil.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anaëlle Staelen, product designer à Paris">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- Polices de la maquette Figma (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +66,7 @@
           <ul class="menu-projets" id="menu-projets" hidden>
             <li>
               <a class="menu-projets__lien" href="etude-de-cas-cea.html">
-                <img src="images/projet-cea.png" alt="" width="72" height="50">
+                <img src="images/projet-cea.jpg" alt="" width="72" height="50" loading="lazy">
                 <span class="menu-projets__texte">
                   <span class="menu-projets__client">CEA, Bureau numérique</span>
                   <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
@@ -51,7 +75,7 @@
             </li>
             <li>
               <a class="menu-projets__lien" href="etude-de-cas-biocoop.html">
-                <img src="images/projet-biocoop.png" alt="" width="72" height="50">
+                <img src="images/projet-biocoop.jpg" alt="" width="72" height="50" loading="lazy">
                 <span class="menu-projets__texte">
                   <span class="menu-projets__client">Biocoop, avec UX Republic</span>
                   <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
@@ -60,7 +84,7 @@
             </li>
             <li>
               <a class="menu-projets__lien" href="etude-de-cas-veolia.html">
-                <img src="images/projet-veolia.png" alt="" width="72" height="50">
+                <img src="images/projet-veolia.jpg" alt="" width="72" height="50" loading="lazy">
                 <span class="menu-projets__texte">
                   <span class="menu-projets__client">Veolia Franciliane</span>
                   <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
@@ -71,7 +95,7 @@
         </li>
         <li><a class="nav__lien" href="articles-et-talks.html">Articles</a></li>
         <!-- Le CV s'ouvre dans un nouvel onglet. Texte caché : poids du fichier et « nouvel onglet » pour les lecteurs d'écran -->
-        <li><a class="nav__lien" href="cv-anaelle-staelen.pdf" target="_blank" rel="noopener">Mon CV (PDF<span class="visuellement-cache">, 2,6 Mo</span>)<span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+        <li><a class="nav__lien" href="cv-anaelle-staelen.pdf" target="_blank" rel="noopener"><span>Mon CV (PDF<span class="visuellement-cache">, 2,6 Mo</span>)</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>
       </ul>
     </nav>
 
@@ -101,7 +125,7 @@
           <ul class="menu-mobile__sous-menu" id="sous-menu-projets">
             <li>
               <a class="menu-mobile__projet" href="etude-de-cas-cea.html">
-                <img src="images/projet-cea.png" alt="" width="64" height="44">
+                <img src="images/projet-cea.jpg" alt="" width="64" height="44" loading="lazy">
                 <span class="menu-projets__texte">
                   <span class="menu-projets__client">CEA, Bureau numérique</span>
                   <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
@@ -110,7 +134,7 @@
             </li>
             <li>
               <a class="menu-mobile__projet" href="etude-de-cas-biocoop.html">
-                <img src="images/projet-biocoop.png" alt="" width="64" height="44">
+                <img src="images/projet-biocoop.jpg" alt="" width="64" height="44" loading="lazy">
                 <span class="menu-projets__texte">
                   <span class="menu-projets__client">Biocoop, avec UX Republic</span>
                   <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
@@ -119,7 +143,7 @@
             </li>
             <li>
               <a class="menu-mobile__projet" href="etude-de-cas-veolia.html">
-                <img src="images/projet-veolia.png" alt="" width="64" height="44">
+                <img src="images/projet-veolia.jpg" alt="" width="64" height="44" loading="lazy">
                 <span class="menu-projets__texte">
                   <span class="menu-projets__client">Veolia Franciliane</span>
                   <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
@@ -129,7 +153,7 @@
           </ul>
         </li>
         <li class="menu-mobile__item"><a class="menu-mobile__lien" href="articles-et-talks.html">Articles</a></li>
-        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="cv-anaelle-staelen.pdf" target="_blank" rel="noopener">Mon CV (PDF<span class="visuellement-cache">, 2,6 Mo</span>)<span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="cv-anaelle-staelen.pdf" target="_blank" rel="noopener"><span>Mon CV (PDF<span class="visuellement-cache">, 2,6 Mo</span>)</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>
       </ul>
     </nav>
 
@@ -168,7 +192,7 @@
 
             <div class="hero__photo">
               <div class="hero__photo-cadre">
-                <img src="images/photo-anaelle.png" alt="Portrait d'Anaëlle Staelen">
+                <img src="images/photo-anaelle.webp" alt="Portrait d'Anaëlle Staelen" width="380" height="400">
               </div>
             </div>
 
@@ -193,21 +217,21 @@
       <ul class="projets__grille">
         <li>
           <a class="carte-projet" href="etude-de-cas-cea.html">
-            <img class="carte-projet__visuel" src="images/projet-cea.png" alt="" width="620" height="420">
+            <img class="carte-projet__visuel" src="images/projet-cea.jpg" alt="" width="620" height="420">
             <h3 class="carte-projet__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</h3>
             <p class="carte-projet__tags">CEA, Bureau numérique, archivage électronique</p>
           </a>
         </li>
         <li>
           <a class="carte-projet" href="etude-de-cas-biocoop.html">
-            <img class="carte-projet__visuel" src="images/projet-biocoop.png" alt="" width="620" height="420">
+            <img class="carte-projet__visuel" src="images/projet-biocoop.jpg" alt="" width="620" height="420">
             <h3 class="carte-projet__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</h3>
             <p class="carte-projet__tags">Biocoop avec UX Republic, page d’accueil, arborescence et éditorial</p>
           </a>
         </li>
         <li>
           <a class="carte-projet" href="etude-de-cas-veolia.html">
-            <img class="carte-projet__visuel" src="images/projet-veolia.png" alt="" width="620" height="420">
+            <img class="carte-projet__visuel" src="images/projet-veolia.jpg" alt="" width="620" height="420">
             <h3 class="carte-projet__titre">Ouvrir les données de l’eau à chaque partenaire</h3>
             <p class="carte-projet__tags">Veolia Franciliane, portails SEDIF et tiers</p>
           </a>
@@ -229,7 +253,7 @@
         <!-- Carte webinaire (composant Figma « Card/Webinar ») -->
         <article class="carte-webinaire">
           <div class="carte-webinaire__vignette">
-            <img class="carte-webinaire__image" src="images/webinaire-vignette.png" alt="">
+            <img class="carte-webinaire__image" src="images/webinaire-vignette.jpg" alt="">
             <img class="carte-webinaire__play" src="images/play.svg" alt="" width="64" height="64">
           </div>
           <div class="carte-webinaire__corps">
@@ -329,7 +353,7 @@
       <ul class="footer__liens">
         <!-- Profil LinkedIn : s'ouvre dans un nouvel onglet -->
         <li><a href="https://www.linkedin.com/in/ana%C3%ABlle-staelen/" target="_blank" rel="noopener">LinkedIn<span class="visuellement-cache"> (site externe, nouvel onglet)</span></a></li>
-        <li><a href="cv-anaelle-staelen.pdf" target="_blank" rel="noopener">Mon CV (PDF<span class="visuellement-cache">, 2,6 Mo</span>)<span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+        <li><a href="cv-anaelle-staelen.pdf" target="_blank" rel="noopener"><span>Mon CV (PDF<span class="visuellement-cache">, 2,6 Mo</span>)</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>
       </ul>
     </div>
   </footer>
