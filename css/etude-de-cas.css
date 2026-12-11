@@ -1073,16 +1073,18 @@
   color: var(--color-text-primary);
 }
 
-/* Signal attendu : à droite */
+/* Signal attendu : à droite (93 à 120 px de large selon la longueur du texte) */
 .indicateurs td:last-child {
-  flex: 0 0 93px;
+  flex: 0 1 auto;
+  min-width: 93px;
+  max-width: 120px;
   font-size: 15px;
   color: var(--color-text-secondary);
   text-align: right;
 }
 
-/* Filet entre les 2 indicateurs d'un même objectif (sur toute la ligne) */
-.indicateurs tbody tr:first-child {
+/* Filet entre les indicateurs d'un même objectif (sur toute la ligne) */
+.indicateurs tbody tr:not(:last-child) {
   border-bottom: 1px solid var(--color-border-default);
 }
 
@@ -1152,11 +1154,13 @@
     font-size: 16px;
   }
 
-  .indicateurs tbody tr:first-child {
+  .indicateurs tbody tr:not(:last-child) {
     border-bottom: 0;
   }
 
   .indicateurs td:last-child {
+    min-width: 0;
+    max-width: none;
     font-size: 16px;
   }
 }
@@ -1201,5 +1205,202 @@
     font: var(--style-heading-m);
     font-variation-settings: var(--reglages-fraunces);
     letter-spacing: var(--style-heading-m-ls);
+  }
+}
+
+
+/* =========================================================
+   18. ÉLÉMENTS PROPRES À L'ÉTUDE DE CAS BIOCOOP
+   (données de départ, photos d'ateliers, benchmark,
+   encart « Ce que disaient les données », visuels pleine largeur)
+   ========================================================= */
+
+/* Petite étiquette (15 px en mobile, 16 px en desktop), espacement +4 %.
+   Rubis par défaut, grise avec --discrete. */
+.etiquette-detail {
+  font: 500 15px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: 0.04em;
+  color: var(--color-text-brand);
+}
+
+.etiquette-detail--discrete {
+  color: var(--color-text-secondary);
+}
+
+/* Texte courant gris (Body/M) */
+.texte-courant {
+  font: var(--style-body-m);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--color-text-secondary);
+}
+
+/* Image pleine largeur à coins arrondis (benchmark, décisions, solution) */
+.visuel {
+  display: block;
+}
+
+.visuel img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--color-neutral-cream);
+}
+
+/* --- Encadré « Données Google search console » --- */
+.point-de-depart {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 20px;
+  border-radius: 16px;
+  background: var(--color-neutral-cream);
+}
+
+.point-de-depart__chiffres {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.point-de-depart__chiffres li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Mobile : 30 px (Heading/M réduit) */
+.point-de-depart__nombre {
+  font: 400 30px/1.1 var(--font-titre);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-m-ls);
+  color: var(--color-text-brand);
+}
+
+/* --- Photos des ateliers : une grande photo + une colonne de deux --- */
+.ateliers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+
+.ateliers__grille {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ateliers__colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ateliers img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* --- Benchmark (entre « Comprendre » et « Les décisions ») --- */
+.benchmark {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+}
+
+/* Mobile : Heading/S réduit à 24 px */
+.benchmark__titre {
+  font: 400 24px/1.15 var(--font-titre);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-s-ls);
+}
+
+/* --- Encart « Ce que disaient les données » (trait rubis à gauche) --- */
+.encart-donnees {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 16px;
+  border-left: 2px solid var(--color-text-brand);
+}
+
+/* --- La solution : petits numéros d'annotation (style Label) --- */
+.annotations--sobres .annotations__numero {
+  font: var(--style-label);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: var(--style-label-ls);
+}
+
+/* Une ligne vide entre deux paragraphes d'une annotation */
+.annotations p + p {
+  margin-top: 1.55em;
+}
+
+/* --- Production : plus d'espace avant les chiffres --- */
+.partie--production {
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .etiquette-detail {
+    font-size: 16px;
+  }
+
+  .point-de-depart {
+    padding: 28px;
+  }
+
+  .point-de-depart__chiffres {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  .point-de-depart__chiffres li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .point-de-depart__nombre {
+    font: var(--style-heading-m);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-heading-m-ls);
+  }
+
+  /* Grande photo à gauche (place restante), colonne de 320 px à droite */
+  .ateliers__grille {
+    flex-direction: row;
+    height: 444px;
+  }
+
+  .ateliers__grille > img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ateliers__colonne {
+    flex: 0 0 320px;
+  }
+
+  .ateliers__colonne img {
+    flex: 1 1 0;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .benchmark__titre {
+    font: var(--style-heading-s);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-heading-s-ls);
+  }
+
+  /* Les deux visuels de la solution : 340 px de haut, recadrés */
+  .solution__paire img {
+    height: 340px;
+    object-fit: cover;
   }
 }
