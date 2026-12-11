@@ -27,5 +27,6 @@ Pas de commande de build. Dossier publié : la racine du dépôt (`.`). Ces rég
 | `js/etude-de-cas.js` | Sommaire et carrousels des études de cas |
 | `js/articles.js` | Filtres de la page Articles et talks |
 | `images/` | Images et icônes exportées de Figma |
+| `cv-anaelle-staelen.pdf` | Le CV (s'ouvre dans un nouvel onglet) |
 | `netlify.toml` | Réglages de l'hébergement Netlify |
 | `CLAUDE.md` | Règles du projet pour Claude |
