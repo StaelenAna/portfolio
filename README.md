@@ -6,6 +6,10 @@ Portfolio de product designer, codé en HTML / CSS à partir de la maquette Figm
 
 Ouvre le fichier `index.html` dans ton navigateur (double-clic dessus).
 
+## Mise en ligne (Netlify)
+
+Pas de commande de build. Dossier publié : la racine du dépôt (`.`). Ces réglages sont dans `netlify.toml`.
+
 ## Organisation
 
 | Fichier | Rôle |
@@ -15,4 +19,5 @@ Ouvre le fichier `index.html` dans ton navigateur (double-clic dessus).
 | `css/styles.css` | Mise en page, mobile puis desktop |
 | `js/menu.js` | Ouverture et fermeture des menus |
 | `images/` | Images et icônes exportées de Figma |
+| `netlify.toml` | Réglages de l'hébergement Netlify |
 | `CLAUDE.md` | Règles du projet pour Claude |
