@@ -58,7 +58,7 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Menu « Projets » : un `<button aria-expanded aria-controls>`, panneau = liste de liens (pas de `role="menu"`). Ouverture au clic / Entrée / Espace, pas au survol. Échap ferme et rend le focus au bouton ; clic à l'extérieur ferme.
 - Mobile : bouton « Menu » qui ouvre un menu plein écran.
 - Lien « Mon CV (PDF) » : ouvre le PDF dans le même onglet, sans attribut `download`. Nom accessible = « Mon CV (PDF, xx Ko) ».
-- Liens externes : icône décorative (`alt=""`), et « (site externe) » ajouté au nom accessible (texte `visuellement-cache`), plus « (nouvel onglet) » si `target="_blank"`.
+- Liens externes (articles, YouTube…) : ils s'ouvrent dans un nouvel onglet (`target="_blank" rel="noopener"`). Icône décorative (`alt=""`), et « (site externe, nouvel onglet) » ajouté au nom accessible (texte `visuellement-cache`).
 - Ligne article : le titre est le lien. Survol = titre souligné ; focus = contour rubis 2 px.
 - Focus visible partout : anneau 2 px blanc + 3 px rubis.
 - Hiérarchie des titres : un seul `<h1>` par page, puis `<h2>` par section, `<h3>` dans les cartes.
