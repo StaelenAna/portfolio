@@ -71,7 +71,7 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Menu « Projets » : un `<button aria-expanded aria-controls>`, panneau = liste de liens (pas de `role="menu"`). Ouverture au clic / Entrée / Espace, pas au survol. Échap ferme et rend le focus au bouton ; clic à l'extérieur ferme.
 - Mobile : bouton « Menu » qui ouvre un menu plein écran.
 - Lien « Mon CV (PDF) » : ouvre le PDF (`cv-anaelle-staelen.pdf`) dans un nouvel onglet (`target="_blank" rel="noopener"`, choix d'Anaëlle), sans attribut `download`. Nom accessible = « Mon CV (PDF, 2,6 Mo) (nouvel onglet) » (poids et « nouvel onglet » en texte `visuellement-cache`). Si le CV change, mettre à jour son poids sur toutes les pages.
-- Liens externes (articles, YouTube…) : ils s'ouvrent dans un nouvel onglet (`target="_blank" rel="noopener"`). Icône décorative (`alt=""`), et « (site externe, nouvel onglet) » ajouté au nom accessible (texte `visuellement-cache`).
+- Liens externes (articles, YouTube, LinkedIn…) : ils s'ouvrent dans un nouvel onglet (`target="_blank" rel="noopener"`). Icône décorative (`alt=""`), et « (site externe, nouvel onglet) » ajouté au nom accessible (texte `visuellement-cache`).
 - Filtres de la page « Articles et talks » : de vrais `<button>` avec `aria-pressed` (« true » sur le filtre choisi) ; le nombre de contenus est annoncé en `aria-live="polite"`. Le lien « Articles » de la page en cours porte `aria-current="page"`.
 - Ligne article et carte article : **seul le lien « Lire sur UX Republic » est cliquable** (choix d'Anaëlle, différent du composant Figma où le titre était le lien). Le titre de l'article est ajouté au nom accessible en texte `visuellement-cache`, pour que chaque lien ait un nom unique. Survol = soulignement plus épais ; focus = contour rubis 2 px.
 - Focus visible partout : anneau 2 px blanc + 3 px rubis.
@@ -89,5 +89,4 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 
 ## Reste à faire (repéré par `À FAIRE` dans le code)
 
-- Lien du profil LinkedIn.
 - Page Veolia : photos du bloc « En atelier avec les équipes Franciliane » et partie « Le socle GED » (absentes de la maquette pour l'instant).
