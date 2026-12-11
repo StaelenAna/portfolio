@@ -877,7 +877,6 @@ body.menu-ouvert {
 }
 
 .ligne-article {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -891,21 +890,10 @@ body.menu-ouvert {
   letter-spacing: var(--style-heading-s-ls);
 }
 
-/* Le titre est le lien. Son « ::after » couvre toute la ligne
-   pour que la ligne entière soit cliquable. */
-.ligne-article__lien {
-  text-decoration: none;
-}
-
-.ligne-article__lien::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
+/* Seul le lien « Lire sur UX Republic » est cliquable (pas le titre).
+   Survol : le soulignement s'épaissit. */
 .ligne-article__lien:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 2px;
 }
 
 /* Focus clavier : contour rubis 2 px */

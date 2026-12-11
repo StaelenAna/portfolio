@@ -59,7 +59,7 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Mobile : bouton « Menu » qui ouvre un menu plein écran.
 - Lien « Mon CV (PDF) » : ouvre le PDF dans le même onglet, sans attribut `download`. Nom accessible = « Mon CV (PDF, xx Ko) ».
 - Liens externes (articles, YouTube…) : ils s'ouvrent dans un nouvel onglet (`target="_blank" rel="noopener"`). Icône décorative (`alt=""`), et « (site externe, nouvel onglet) » ajouté au nom accessible (texte `visuellement-cache`).
-- Ligne article : le titre est le lien. Survol = titre souligné ; focus = contour rubis 2 px.
+- Ligne article : **seul le lien « Lire sur UX Republic » est cliquable** (choix d'Anaëlle, différent du composant Figma où le titre était le lien). Le titre de l'article est ajouté au nom accessible en texte `visuellement-cache`, pour que chaque lien ait un nom unique. Survol = soulignement plus épais ; focus = contour rubis 2 px.
 - Focus visible partout : anneau 2 px blanc + 3 px rubis.
 - Hiérarchie des titres : un seul `<h1>` par page, puis `<h2>` par section, `<h3>` dans les cartes.
 
