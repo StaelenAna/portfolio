@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CEA : simplifier la gestion documentaire pour 20 000 collaborateurs · Anaëlle Staelen</title>
+  <meta name="description" content="Étude de cas : rendre l'archivage électronique du CEA accessible à tous les collaborateurs, depuis le Bureau numérique.">
+
+  <!-- Polices de la maquette Figma (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Instrument+Serif&display=swap">
+
+  <!-- 1. Couleurs et styles de texte, 2. styles communs (nav, pied de page…),
+       3. styles propres aux études de cas -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/etude-de-cas.css">
+
+  <!-- Menus (communs à toutes les pages) + sommaire et carrousels de l'étude de cas -->
+  <script src="js/menu.js" defer></script>
+  <script src="js/etude-de-cas.js" defer></script>
+</head>
+<body>
+
+  <!-- Lien d'évitement : invisible, il apparaît au 1er appui sur Tab -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- =====================================================
+       NAVIGATION (composant « Layout/Nav », version claire)
+       ===================================================== -->
+  <header class="nav nav--claire">
+    <a class="nav__logo" href="index.html">Anaëlle Staelen</a>
+
+    <nav class="nav__liens" aria-label="Navigation principale">
+      <ul>
+        <li class="nav__projets">
+          <button class="nav__lien nav__bouton-projets" type="button" aria-expanded="false" aria-controls="menu-projets">
+            Projets
+            <img src="images/chevron-navy.svg" alt="" width="12" height="12">
+          </button>
+
+          <ul class="menu-projets" id="menu-projets" hidden>
+            <li>
+              <!-- aria-current : indique aux lecteurs d'écran que c'est la page affichée -->
+              <a class="menu-projets__lien" href="etude-de-cas-cea.html" aria-current="page">
+                <img src="images/projet-cea.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">CEA, Bureau numérique</span>
+                  <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
+                </span>
+              </a>
+            </li>
+            <!-- À FAIRE : liens des études de cas Biocoop et Veolia quand elles existeront -->
+            <li>
+              <a class="menu-projets__lien" href="#">
+                <img src="images/projet-biocoop.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Biocoop, avec UX Republic</span>
+                  <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-projets__lien" href="#">
+                <img src="images/projet-veolia.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Veolia Franciliane</span>
+                  <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li><a class="nav__lien" href="index.html#articles">Articles</a></li>
+        <!-- À FAIRE : déposer le PDF du CV dans le dossier et indiquer son poids (ex. « PDF, 240 Ko ») -->
+        <li><a class="nav__lien" href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">Menu</button>
+  </header>
+
+  <!-- =====================================================
+       MENU MOBILE (identique à la page d'accueil)
+       ===================================================== -->
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <div class="menu-mobile__barre">
+      <a class="menu-mobile__logo" href="index.html">Anaëlle Staelen</a>
+      <button class="menu-mobile__fermer" type="button">
+        Fermer
+        <img src="images/fermer.svg" alt="" width="18" height="18">
+      </button>
+    </div>
+
+    <nav class="menu-mobile__nav" aria-label="Navigation principale">
+      <ul>
+        <li class="menu-mobile__item">
+          <button class="menu-mobile__lien menu-mobile__bouton-projets" type="button" aria-expanded="true" aria-controls="sous-menu-projets">
+            Projets
+            <img src="images/chevron-menu-mobile.svg" alt="" width="22" height="22">
+          </button>
+          <ul class="menu-mobile__sous-menu" id="sous-menu-projets">
+            <li>
+              <a class="menu-mobile__projet" href="etude-de-cas-cea.html" aria-current="page">
+                <img src="images/projet-cea.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">CEA, Bureau numérique</span>
+                  <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-mobile__projet" href="#">
+                <img src="images/projet-biocoop.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Biocoop, avec UX Republic</span>
+                  <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-mobile__projet" href="#">
+                <img src="images/projet-veolia.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Veolia Franciliane</span>
+                  <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="index.html#articles">Articles</a></li>
+        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu-mobile__contact">
+      <p>Me contacter</p>
+      <a href="mailto:anaellestaelen@gmail.com">anaellestaelen@gmail.com</a>
+      <!-- À FAIRE : mettre l'adresse de ton profil LinkedIn -->
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- =====================================================
+         1. INTRO
+         ===================================================== -->
+    <div class="intro">
+      <a class="intro__retour" href="index.html#projets">← Tous les projets</a>
+      <h1 class="intro__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</h1>
+      <p class="intro__meta">CEA, Bureau numérique, archivage électronique</p>
+    </div>
+
+    <!-- Visuel principal : une image desktop (large), une image mobile (plus haute) -->
+    <picture class="visuel-principal">
+      <source media="(min-width: 1024px)" srcset="images/cea/visuel-principal.jpg" width="1280" height="640">
+      <img src="images/cea/visuel-principal-mobile.jpg" width="350" height="240"
+           alt="Le Bureau numérique du CEA affiché sur un ordinateur portable.">
+    </picture>
+
+    <!-- =====================================================
+         2. À PROPOS DU PROJET
+         ===================================================== -->
+    <div class="a-propos">
+      <div class="a-propos__colonnes">
+        <div class="a-propos__bloc">
+          <h2 class="etiquette-section">Pour qui</h2>
+          <p>Près de 20 000 collaborateurs du CEA (chercheurs, techniciens, fonctions support, doctorants...) répartis sur 9 centres en France</p>
+        </div>
+        <div class="a-propos__bloc">
+          <h2 class="etiquette-section">Objectif</h2>
+          <p>Rendre les agents autonomes pour déposer, rechercher et consulter leurs documents et soulager les archivistes.</p>
+        </div>
+      </div>
+
+      <!-- Fiche technique : une liste de « terme : valeur » (<dl>) -->
+      <dl class="fiche-technique">
+        <div>
+          <dt>Rôle</dt>
+          <dd>Product Designer</dd>
+        </div>
+        <div>
+          <dt>Durée</dt>
+          <dd>5 mois</dd>
+        </div>
+        <div>
+          <dt>Équipe</dt>
+          <dd>Chef de projet, Développeurs, Archiviste</dd>
+        </div>
+        <div>
+          <dt>Outils</dt>
+          <dd>Figma, FigJam, Tuleap, Google Sheets</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- =====================================================
+         CORPS : sommaire (à gauche, collant) + contenu
+         ===================================================== -->
+    <div class="corps">
+
+      <!-- Sommaire : colonne collante en desktop, menu repliable en mobile -->
+      <nav class="sommaire" aria-labelledby="titre-sommaire">
+        <h2 class="sommaire__titre" id="titre-sommaire">Sommaire</h2>
+        <button class="sommaire__bouton" type="button" aria-expanded="false" aria-controls="sommaire-liste">
+          Sommaire de l’étude
+          <img src="images/cea/chevron-sommaire.svg" alt="" width="16" height="16">
+        </button>
+        <ul class="sommaire__liste" id="sommaire-liste">
+          <li><a class="sommaire__lien" href="#contexte">Contexte</a></li>
+          <li><a class="sommaire__lien" href="#comprendre">Comprendre</a></li>
+          <li><a class="sommaire__lien" href="#concevoir">Concevoir</a></li>
+          <li><a class="sommaire__lien" href="#tests">Tests utilisateurs</a></li>
+          <li><a class="sommaire__lien" href="#solution">La solution</a></li>
+          <li><a class="sommaire__lien" href="#design-system">Design system</a></li>
+          <li><a class="sommaire__lien" href="#resultats">Résultats</a></li>
+          <li><a class="sommaire__lien" href="#indicateurs">Indicateurs à suivre</a></li>
+          <li><a class="sommaire__lien" href="#retiens">Ce que j’en retiens</a></li>
+        </ul>
+      </nav>
+
+      <div class="contenu">
+
+        <!-- ---------- 3. Contexte ---------- -->
+        <section class="partie" id="contexte" aria-labelledby="titre-contexte">
+          <p class="etiquette-section">Contexte</p>
+          <h2 class="partie__titre" id="titre-contexte">Démocratiser une pratique réservée aux experts</h2>
+          <p class="partie__intro">Le CEA dispose d’un système d’archivage électronique issu du programme interministériel VITAM, capable de conserver de très gros volumes de documents. Jusqu’ici, il restait l’affaire des archivistes : arborescences de classement, métadonnées obligatoires, niveaux d’accès. L’enjeu était de l’ouvrir à tous les collaborateurs, directement depuis leur Bureau numérique.</p>
+        </section>
+
+        <!-- ---------- 4. Le défi (bloc aubergine) ---------- -->
+        <div class="bloc-fonce">
+          <p class="bloc-fonce__etiquette">Le défi</p>
+          <p class="defi__question">Comment transformer un processus d'archivage réglementaire lourd en une expérience quotidienne simple, accessible et sécurisée à tous les collaborateurs ?</p>
+        </div>
+
+        <!-- ---------- 5. Comprendre ---------- -->
+        <section class="partie" id="comprendre" aria-labelledby="titre-comprendre">
+          <p class="etiquette-section">Comprendre</p>
+          <h2 class="partie__titre" id="titre-comprendre">Des ateliers comme terrain de recherche.</h2>
+          <p class="partie__intro">Pour appréhender les besoins métier et la logique archivistique, la démarche s'est articulée autour d'ateliers de co-conception (2h30 à 3h) par semaine avec les équipes projets et métiers.</p>
+
+          <ul class="grille-3">
+            <li class="carte-creme">
+              <p class="carte-creme__etiquette">Insight</p>
+              <h3 class="carte-creme__titre">Les agents ne sont pas des archivistes.</h3>
+              <p class="carte-creme__texte">Face à des classements et des métadonnées stricts, ils risquaient d’abandonner ou de mal verser.</p>
+            </li>
+            <li class="carte-creme">
+              <p class="carte-creme__etiquette">Insight</p>
+              <h3 class="carte-creme__titre">Charge cognitive</h3>
+              <p class="carte-creme__texte">Pour ne pas décourager les agents, les flux doivent découper la saisie de manière très progressive et limiter au strict minimum le nombre d'actions et information requise.</p>
+            </li>
+            <li class="carte-creme">
+              <p class="carte-creme__etiquette">Insight</p>
+              <h3 class="carte-creme__titre">Traçabilité de son dépôt</h3>
+              <p class="carte-creme__texte">Un dépôt passe par plusieurs statuts et par la validation des archivistes, qui peuvent le refuser. Sans visibilité, l’agent ne sait pas s’il doit agir.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ---------- 6. Concevoir ----------
+             Desktop : une image qui montre tous les écrans.
+             Mobile : un carrousel, un écran à la fois. -->
+        <section class="partie" id="concevoir" aria-labelledby="titre-concevoir">
+          <p class="etiquette-section">Concevoir</p>
+          <h2 class="partie__titre" id="titre-concevoir">Rendre l'archivage accessible à ceux qui ne sont pas archivistes.</h2>
+
+          <div class="decisions">
+
+            <!-- Décision 01 -->
+            <div class="decision">
+              <h3 class="decision__titre" id="titre-decision-1">Deux portes d’entrée pour déposer.</h3>
+              <p class="decision__texte">Rendre le dépôt plus accessible en réduisant la complexité du parcours et la charge cognitive. Un premier choix oriente l'utilisateur vers l'un des 6 parcours guidés correspondant à son besoin, ou vers un dépôt assisté simplifié en quelques champs, avec une finalisation prise en charge par les archivistes.</p>
+              <img class="decision__image" src="images/cea/concevoir-01.png" width="1000" height="280"
+                   alt="Trois écrans : le portail VITAM/IN, le choix du type de dépôt et le choix d’un modèle de dépôt.">
+              <div class="carrousel" role="group" aria-roledescription="carrousel" aria-labelledby="titre-decision-1">
+                <ul class="carrousel__ecrans carrousel__ecrans--depot">
+                  <li><img src="images/cea/carrousel-depot-1.jpg" width="280" height="173" alt="Portail VITAM/IN : déposer, consulter ses dépôts ou rechercher une archive."></li>
+                  <li><img src="images/cea/carrousel-depot-2.jpg" width="280" height="173" alt="Dépôt : choix du type de dépôt." loading="lazy"></li>
+                  <li><img src="images/cea/carrousel-depot-3.jpg" width="280" height="173" alt="Dépôt : choix du modèle de dépôt." loading="lazy"></li>
+                </ul>
+                <div class="carrousel__controles">
+                  <button class="carrousel__bouton" type="button" data-sens="-1" aria-label="Écran précédent">
+                    <img src="images/cea/fleche-precedent.svg" alt="" width="20" height="20">
+                  </button>
+                  <p class="carrousel__compteur" aria-live="polite">Écran 1 sur 3</p>
+                  <button class="carrousel__bouton" type="button" data-sens="1" aria-label="Écran suivant">
+                    <img src="images/cea/fleche-suivant.svg" alt="" width="20" height="20">
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Décision 02 -->
+            <div class="decision">
+              <h3 class="decision__titre" id="titre-decision-2">Un dépôt guidé pas à pas</h3>
+              <p class="decision__texte">Plutôt que de présenter toute l’arborescence et les métadonnées d’un coup, le parcours découpe le dépôt en étapes courtes.</p>
+              <img class="decision__image" src="images/cea/concevoir-02.png" width="1000" height="280" loading="lazy"
+                   alt="Cinq écrans du dépôt guidé : emplacement, description générale, téléchargement, synthèse et confirmation.">
+              <div class="carrousel" role="group" aria-roledescription="carrousel" aria-labelledby="titre-decision-2">
+                <ul class="carrousel__ecrans carrousel__ecrans--guide">
+                  <li><img src="images/cea/carrousel-guide-1.jpg" width="280" height="194" alt="Confirmation du dépôt." loading="lazy"></li>
+                  <li><img src="images/cea/carrousel-guide-2.jpg" width="280" height="194" alt="Étape 1 : choix de l’emplacement." loading="lazy"></li>
+                  <li><img src="images/cea/carrousel-guide-3.jpg" width="280" height="194" alt="Étape 2 : description générale." loading="lazy"></li>
+                  <li><img src="images/cea/carrousel-guide-4.jpg" width="280" height="194" alt="Étape 5 : téléchargement des fichiers." loading="lazy"></li>
+                  <li><img src="images/cea/carrousel-guide-5.jpg" width="280" height="194" alt="Étape 6 : synthèse du dépôt." loading="lazy"></li>
+                </ul>
+                <div class="carrousel__controles">
+                  <button class="carrousel__bouton" type="button" data-sens="-1" aria-label="Écran précédent">
+                    <img src="images/cea/fleche-precedent.svg" alt="" width="20" height="20">
+                  </button>
+                  <p class="carrousel__compteur" aria-live="polite">Écran 1 sur 5</p>
+                  <button class="carrousel__bouton" type="button" data-sens="1" aria-label="Écran suivant">
+                    <img src="images/cea/fleche-suivant.svg" alt="" width="20" height="20">
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Décision 03 -->
+            <div class="decision">
+              <h3 class="decision__titre" id="titre-decision-3">Rechercher</h3>
+              <p class="decision__texte">Trois façons de chercher (mes dépôts, par mots-clés, par l’arbre des activités). Pour chaque document non téléchargeable, la raison est affichée, avec un bouton de demande d’accès.</p>
+              <img class="decision__image" src="images/cea/concevoir-03.png" width="1000" height="280" loading="lazy"
+                   alt="Trois écrans de recherche : documents d’un dépôt, mes dépôts validés et recherche par l’arbre des activités.">
+              <div class="carrousel" role="group" aria-roledescription="carrousel" aria-labelledby="titre-decision-3">
+                <ul class="carrousel__ecrans carrousel__ecrans--recherche">
+                  <li><img src="images/cea/carrousel-recherche-1.jpg" width="280" height="420" alt="Consultation d’un dépôt : liste des documents." loading="lazy"></li>
+                  <li><img src="images/cea/carrousel-recherche-2.jpg" width="280" height="420" alt="Mes dépôts validés." loading="lazy"></li>
+                  <li><img src="images/cea/carrousel-recherche-3.jpg" width="280" height="420" alt="Recherche par l’arbre des activités : résultats." loading="lazy"></li>
+                </ul>
+                <div class="carrousel__controles">
+                  <button class="carrousel__bouton" type="button" data-sens="-1" aria-label="Écran précédent">
+                    <img src="images/cea/fleche-precedent.svg" alt="" width="20" height="20">
+                  </button>
+                  <p class="carrousel__compteur" aria-live="polite">Écran 1 sur 3</p>
+                  <button class="carrousel__bouton" type="button" data-sens="1" aria-label="Écran suivant">
+                    <img src="images/cea/fleche-suivant.svg" alt="" width="20" height="20">
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ---------- 6b. Tests utilisateurs ---------- -->
+        <section class="partie partie--tests" id="tests" aria-labelledby="titre-tests">
+          <p class="etiquette-section">Tests utilisateurs</p>
+          <h2 class="partie__titre" id="titre-tests">12 utilisateurs ont mis les parcours à l’épreuve avant le développement.</h2>
+          <p class="partie__intro">Pour vérifier que les parcours tenaient la route hors de l’équipe projet, j’ai organisé une campagne de tests sur prototype Figma. Chaque participant était placé en situation réelle, sans aide, avec un scénario à accomplir. J’observais où il hésitait, se trompait ou abandonnait.</p>
+
+          <!-- Protocole : 4 chiffres clés -->
+          <ul class="chiffres chiffres--4">
+            <li class="chiffre">
+              <p class="chiffre__nombre">12</p>
+              <p class="chiffre__libelle">Participants</p>
+              <p class="chiffre__texte">Collaborateurs de secteurs et de métiers variés</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">1 h</p>
+              <p class="chiffre__libelle">Par personne</p>
+              <p class="chiffre__texte">Test modéré à distance, sans aide</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">6</p>
+              <p class="chiffre__libelle">Parcours</p>
+              <p class="chiffre__texte">Réalisés, prototypés et interactifs.</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">3</p>
+              <p class="chiffre__libelle">Scénarios testés</p>
+              <p class="chiffre__texte">Dépôt, recherche et demande d’accès testés</p>
+            </li>
+          </ul>
+
+          <div class="sous-partie">
+            <h3 class="sous-partie__titre">Les scénarios testés</h3>
+            <ol class="scenarios">
+              <li><span class="scenarios__numero" aria-hidden="true">01</span> Déposer un document à partir d’un modèle</li>
+              <li><span class="scenarios__numero" aria-hidden="true">02</span> Consultation de ses dépôts et la mise à jour</li>
+              <li><span class="scenarios__numero" aria-hidden="true">03</span> Retrouver une archive et la télécharger</li>
+            </ol>
+          </div>
+
+          <div class="sous-partie sous-partie--images">
+            <h3 class="sous-partie__titre">Quelques participants</h3>
+            <!-- Visages masqués par des rectangles noirs, comme dans la maquette -->
+            <ul class="participants">
+              <li><img src="images/cea/participant-1.jpg" width="1050" height="471" loading="lazy" alt="Capture d’une session de test à distance : une participante partage son écran."></li>
+              <li><img src="images/cea/participant-2.jpg" width="1050" height="471" loading="lazy" alt="Capture d’une session de test à distance avec un participant."></li>
+              <li><img src="images/cea/participant-3.jpg" width="1050" height="471" loading="lazy" alt="Capture d’une session de test à distance avec une participante."></li>
+              <li><img src="images/cea/participant-4.jpg" width="1050" height="471" loading="lazy" alt="Capture d’une session de test à distance avec un participant."></li>
+            </ul>
+          </div>
+
+          <div class="sous-partie sous-partie--constats">
+            <h3 class="sous-partie__titre">Ce que les tests ont révélé</h3>
+            <ul class="grille-3">
+              <li class="carte-creme">
+                <p class="carte-creme__etiquette carte-creme__etiquette--discrete">Constat</p>
+                <h4 class="carte-creme__titre">Remplissage du formulaire difficile</h4>
+                <p class="carte-creme__etiquette carte-creme__etiquette--ajustement">Ajustement</p>
+                <p class="carte-creme__texte">Révision de la nomenclature et de l’organisation de certains champs de saisie et listes déroulantes, avec ajout d’icônes d’information pour faciliter leur compréhension.</p>
+              </li>
+              <li class="carte-creme">
+                <p class="carte-creme__etiquette carte-creme__etiquette--discrete">Constat</p>
+                <h4 class="carte-creme__titre">Mise à jour fastidieuse des dépôts</h4>
+                <p class="carte-creme__etiquette carte-creme__etiquette--ajustement">Ajustement</p>
+                <p class="carte-creme__texte">Lors d’une mise à jour, afficher directement les champs modifiés afin d’identifier rapidement les changements, sans devoir parcourir toutes les étapes inutilement.</p>
+              </li>
+              <li class="carte-creme">
+                <p class="carte-creme__etiquette carte-creme__etiquette--discrete">Constat</p>
+                <h4 class="carte-creme__titre">3 arborescences pour le dépôt de documents</h4>
+                <p class="carte-creme__etiquette carte-creme__etiquette--ajustement">Ajustement</p>
+                <p class="carte-creme__texte">Après avoir testé trois options de placement du dépôt dans l’arbre, les retours utilisateurs ont permis de retenir la solution C, jugée la plus intuitive.</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Verbatim : une citation d'une participante -->
+          <figure class="verbatim">
+            <blockquote>
+              <p>«Oulà ! pour une personne lambda, vous pensez que ça sera facile ? je ne sais pas quoi mettre [...] Pour moi c’est quelque chose qui doit être réservé à des archivistes de métier»</p>
+            </blockquote>
+            <figcaption>— Laurence G. [Achat]</figcaption>
+          </figure>
+
+          <p class="partie__intro">Les parcours ont été validés et <strong>43 suggestions d’amélioration</strong> ont été présentées, affinées puis intégrées avant la livraison finale.</p>
+        </section>
+
+        <!-- ---------- 7. La solution ---------- -->
+        <section class="partie" id="solution" aria-labelledby="titre-solution">
+          <p class="etiquette-section">La solution</p>
+          <h2 class="partie__titre" id="titre-solution">Déposer sans crainte, rechercher sans friction et consulter en toute confidentialité</h2>
+
+          <picture class="solution__visuel">
+            <source media="(min-width: 1024px)" srcset="images/cea/solution.jpg" width="1000" height="540">
+            <img src="images/cea/solution-mobile.png" width="350" height="223" loading="lazy"
+                 alt="Le nouvel espace d’archivage du Bureau numérique affiché sur un ordinateur portable.">
+          </picture>
+
+          <ol class="grille-3 annotations">
+            <li>
+              <span class="annotations__numero" aria-hidden="true">01</span>
+              <p>Nouvelle porte d’entrée dans le Bureau numérique</p>
+            </li>
+            <li>
+              <span class="annotations__numero" aria-hidden="true">02</span>
+              <p>3 parcours principaux identifiés : dépôt, consultation, archive</p>
+            </li>
+            <li>
+              <span class="annotations__numero" aria-hidden="true">03</span>
+              <p>Un accès rapide et fluide en quelques clics</p>
+            </li>
+          </ol>
+
+          <div class="grille-2">
+            <figure class="figure">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="images/cea/solution-depot.png" width="488" height="340">
+                <img src="images/cea/solution-depot-mobile.png" width="350" height="403" loading="lazy" alt="Écrans du dépôt guidé étape par étape.">
+              </picture>
+              <figcaption>Processus de dépôt documentaire et de saisie des métadonnées à travers un parcours d'accompagnement étape par étape</figcaption>
+            </figure>
+            <figure class="figure">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="images/cea/solution-suivi.png" width="488" height="340">
+                <img src="images/cea/solution-suivi-mobile.png" width="350" height="217" loading="lazy" alt="Tableau « Mes dépôts en cours » avec l’état de chaque dépôt.">
+              </picture>
+              <figcaption>Aperçu du tableau de suivi des dépôts documentaires et de leur état d’avancement</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ---------- 7b. Design system ---------- -->
+        <section class="partie partie--design-system" id="design-system" aria-labelledby="titre-design-system">
+          <div class="partie__entete">
+            <p class="etiquette-section">Design system</p>
+            <h2 class="partie__titre" id="titre-design-system">Composants ajoutés au design system du Bureau numérique CEA.</h2>
+            <p class="partie__intro">J’ai travaillé au sein du design system existant du CEA. Lorsque des besoins spécifiques en matière de composants n’étaient pas couverts par le design system, j’en concevais de nouveaux, que je documentais et livrais avec leurs spécifications.</p>
+          </div>
+
+          <ul class="chiffres chiffres--3">
+            <li class="chiffre">
+              <p class="chiffre__nombre">6</p>
+              <p class="chiffre__libelle">Nouveaux composants</p>
+              <p class="chiffre__texte">Breadcrumb, Alertes, Progress, Récapitulatif....</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">RGAA 4.1</p>
+              <p class="chiffre__libelle">Accessibilité</p>
+              <p class="chiffre__texte">Contrastes, hiérarchie des titres, actions irréversibles confirmées</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">3</p>
+              <p class="chiffre__libelle">Publics</p>
+              <p class="chiffre__texte">Product owner, UX designers et développeurs front-end</p>
+            </li>
+          </ul>
+
+          <div class="sous-partie">
+            <h3 class="sous-partie__titre">Ma démarche pour chaque composant</h3>
+            <ol class="demarche">
+              <li><span class="demarche__numero" aria-hidden="true">01</span> Identifier le besoin</li>
+              <li><span class="demarche__numero" aria-hidden="true">02</span> Vérifier l’existant</li>
+              <li><span class="demarche__numero" aria-hidden="true">03</span> Concevoir les états</li>
+              <li><span class="demarche__numero" aria-hidden="true">04</span> Documenter et livrer</li>
+            </ol>
+          </div>
+
+          <div class="sous-partie">
+            <h3 class="sous-partie__titre">Les composants créés</h3>
+            <ul class="composants">
+              <li class="figure">
+                <picture>
+                  <source media="(min-width: 1024px)" srcset="images/cea/ds-alerte.png" width="317" height="180">
+                  <img src="images/cea/ds-alerte-mobile.png" width="350" height="296" loading="lazy" alt="Composant Alerte : variantes information, succès, avertissement et erreur.">
+                </picture>
+                <p>Alerte</p>
+              </li>
+              <li class="figure">
+                <picture>
+                  <source media="(min-width: 1024px)" srcset="images/cea/ds-recapitulatif.png" width="317" height="180">
+                  <img src="images/cea/ds-recapitulatif-mobile.png" width="350" height="217" loading="lazy" alt="Composant Récapitulatif : bloc dépliable listant des libellés et leurs valeurs.">
+                </picture>
+                <p>Récapitulatif</p>
+              </li>
+              <li class="figure">
+                <picture>
+                  <source media="(min-width: 1024px)" srcset="images/cea/ds-breadcrumb.png" width="317" height="180">
+                  <img src="images/cea/ds-breadcrumb-mobile.png" width="350" height="203" loading="lazy" alt="Composant Breadcrumb : fil d’Ariane complet et version raccourcie.">
+                </picture>
+                <p>Breadcrumb</p>
+              </li>
+              <li class="figure composants__large">
+                <picture>
+                  <source media="(min-width: 1024px)" srcset="images/cea/ds-progress.png" width="488" height="180">
+                  <img src="images/cea/ds-progress-mobile.png" width="350" height="171" loading="lazy" alt="Composant Progress circle : 0 %, 75 %, 100 % et état d’erreur.">
+                </picture>
+                <p>Progress circle</p>
+              </li>
+              <li class="figure composants__large">
+                <picture>
+                  <source media="(min-width: 1024px)" srcset="images/cea/ds-input.png" width="488" height="180">
+                  <img src="images/cea/ds-input-mobile.png" width="350" height="463" loading="lazy" alt="Composant Input formule : champ « valeur ou formule » avec son résultat.">
+                </picture>
+                <p>Input formule</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ---------- 8. Résultats (bloc aubergine) ---------- -->
+        <section class="bloc-fonce" id="resultats" aria-labelledby="titre-resultats">
+          <h2 class="bloc-fonce__etiquette" id="titre-resultats">Résultats</h2>
+          <ul class="resultats">
+            <li>
+              <p class="resultats__nombre">20 000</p>
+              <p>collaborateurs concernés</p>
+            </li>
+            <li>
+              <p class="resultats__nombre">12</p>
+              <p>utilisateurs testés avant le développement : parcours confirmés, écrans affinés</p>
+            </li>
+            <li>
+              <p class="resultats__nombre">6</p>
+              <p>composants ajoutés au design system, livrés avec leurs spécifications CSS</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ---------- 8b. Indicateurs à suivre ----------
+             Un vrai tableau : en desktop, 3 colonnes ;
+             en mobile, chaque objectif devient un petit groupe. -->
+        <section class="partie" id="indicateurs" aria-labelledby="titre-indicateurs">
+          <p class="etiquette-section">Indicateurs à suivre</p>
+          <h2 class="partie__titre" id="titre-indicateurs">Ce que j’aurais mesuré.</h2>
+          <p class="partie__intro">Voici les indicateurs que j’aurais suivis, et le signal attendu pour chacun.</p>
+
+          <table class="indicateurs">
+            <thead>
+              <tr>
+                <th scope="col">Objectif</th>
+                <th scope="col">Indicateur</th>
+                <th scope="col">Signal attendu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">Adoption</th>
+                <td>Part des dépôts faits par les agents</td>
+                <td>↑ En hausse</td>
+              </tr>
+              <tr>
+                <td>Part des dépôts guidés par un modèle</td>
+                <td>↑ En hausse</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">Efficacité</th>
+                <td>Taux d’abandon à chaque étape du dépôt</td>
+                <td>↓ En baisse</td>
+              </tr>
+              <tr>
+                <td>Recherches qui mènent à un document</td>
+                <td>↑ En hausse</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">Qualité</th>
+                <td>Dépôts refusés ou à compléter</td>
+                <td>↓ En baisse</td>
+              </tr>
+              <tr>
+                <td>Questions « où en est mon dépôt ? »</td>
+                <td>↓ En baisse</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ---------- 9. Ce que j'en retiens ---------- -->
+        <section class="partie" id="retiens" aria-labelledby="titre-retiens">
+          <p class="etiquette-section">Ce que j’en retiens</p>
+          <h2 class="partie__titre" id="titre-retiens">Concevoir avec les métiers : la clé de l'adoption</h2>
+          <p class="partie__intro">Le plus grand défi de ce projet n'était pas technique, mais culturel : faire passer l'archivage d'une contrainte administrative anxiogène à un réflexe quotidien partagé. La co-conception avec les archivistes et les utilisateurs a été la clé pour concevoir un outil que les équipes s'approprient réellement.</p>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- =====================================================
+         10. PROJET SUIVANT
+         ===================================================== -->
+    <div class="projet-suivant">
+      <p class="projet-suivant__etiquette">Projet suivant</p>
+      <!-- À FAIRE : remplacer « # » par le lien de l'étude de cas Biocoop quand elle existera -->
+      <a class="projet-suivant__lien" href="#">Faire du site Biocoop la vitrine d’une coopérative engagée</a>
+    </div>
+
+  </main>
+
+  <!-- =====================================================
+       PIED DE PAGE (identique à la page d'accueil)
+       ===================================================== -->
+  <footer class="footer">
+    <div class="footer__cta">
+      <p class="footer__dispo">Ouverte à un poste de product designer en CDI, à Paris ou en hybride</p>
+      <h2 class="footer__titre">Construisons quelque chose<br> qui compte, ensemble.</h2>
+      <a class="footer__email" href="mailto:anaellestaelen@gmail.com">anaellestaelen@gmail.com</a>
+    </div>
+    <div class="footer__bas">
+      <p>© 2026 Anaëlle Staelen, product designer à Paris</p>
+      <ul class="footer__liens">
+        <!-- À FAIRE : mettre l'adresse de ton profil LinkedIn -->
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

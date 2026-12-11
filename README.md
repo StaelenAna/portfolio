@@ -15,9 +15,12 @@ Pas de commande de build. Dossier publié : la racine du dépôt (`.`). Ces rég
 | Fichier | Rôle |
 | --- | --- |
 | `index.html` | Page d'accueil (le contenu) |
+| `etude-de-cas-cea.html` | Étude de cas CEA |
 | `css/tokens.css` | Couleurs et styles de texte de Figma |
-| `css/styles.css` | Mise en page, mobile puis desktop |
+| `css/styles.css` | Mise en page commune et accueil, mobile puis desktop |
+| `css/etude-de-cas.css` | Styles des études de cas |
 | `js/menu.js` | Ouverture et fermeture des menus |
+| `js/etude-de-cas.js` | Sommaire et carrousels des études de cas |
 | `images/` | Images et icônes exportées de Figma |
 | `netlify.toml` | Réglages de l'hébergement Netlify |
 | `CLAUDE.md` | Règles du projet pour Claude |

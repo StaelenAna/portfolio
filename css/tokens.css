@@ -27,6 +27,16 @@
   --color-text-on-brand: var(--figue-blanc);
   --color-text-on-inverse: var(--figue-blanc);
 
+  /* Ajoutées pour les études de cas (mêmes noms que dans Figma) */
+  --color-bg-tinted: var(--figue-rose-clair);      /* fond du visuel principal */
+  --color-bg-inverse: var(--figue-aubergine);      /* blocs foncés, bord des boutons du carrousel */
+  --color-border-subtle: var(--figue-rose-clair);  /* filets très discrets */
+  --color-border-default: var(--figue-rose-filet); /* filets du tableau */
+  --color-neutral-cream: #faf6f3;                  /* fond crème des cartes */
+
+  /* Couleur sans variable dans Figma : bordure des captures d'écran du carrousel */
+  --bordure-capture: #e2d6d1;
+
   /* ---------- Familles de polices ---------- */
   --font-titre: "Fraunces", Georgia, serif;
   --font-texte: "DM Sans", Arial, sans-serif;

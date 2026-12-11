@@ -7,7 +7,9 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Portfolio de product designer, codé à partir de la maquette Figma :
   https://www.figma.com/design/T6QVNylLHREHWG2G6InPnF (page « Portfolio »).
 - Pages de la maquette : 01 Accueil, 02 à 04 Études de cas (CEA, Biocoop, Veolia Franciliane), 05 Articles et talks, plus le menu mobile ouvert. Chaque page existe en desktop (1440 px) et en mobile (390 px).
-- Faite pour l'instant : **01 — Accueil** (`index.html`), desktop et mobile.
+- Faites pour l'instant, en desktop et mobile :
+  - **01 — Accueil** (`index.html`) ;
+  - **02 — Étude de cas CEA** (`etude-de-cas-cea.html`).
 
 ## La personne avec qui tu travailles
 
@@ -21,16 +23,19 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - N'ajoute pas de framework (React, Tailwind…) ni de dépendance sans le demander.
 - Structure des fichiers :
   - `index.html` : la page d'accueil
+  - `etude-de-cas-cea.html` : l'étude de cas CEA (modèle pour Biocoop et Veolia)
   - `css/tokens.css` : couleurs et styles de texte de Figma (la source de vérité)
-  - `css/styles.css` : la mise en page, section par section
-  - `js/menu.js` : ouverture et fermeture des menus
-  - `images/` : images et icônes exportées de Figma
+  - `css/styles.css` : la mise en page commune et l'accueil, section par section
+  - `css/etude-de-cas.css` : les styles des études de cas (nav claire, sommaire, carrousels…)
+  - `js/menu.js` : ouverture et fermeture des menus (toutes les pages)
+  - `js/etude-de-cas.js` : sommaire (repliable en mobile, partie en cours) et carrousels d'écrans
+  - `images/` : images et icônes exportées de Figma (`images/cea/` pour l'étude de cas CEA)
 - Noms des classes CSS en français, au format `bloc__element--variante` (ex. `carte-projet__titre`).
 
 ## Règles de design (issues du fichier Figma)
 
 ### Couleurs
-- Utilise **uniquement** les variables de `css/tokens.css`, jamais un code couleur écrit en dur dans `styles.css`.
+- Utilise **uniquement** les variables de `css/tokens.css`, jamais un code couleur écrit en dur dans les fichiers CSS de mise en page.
 - Palette « figue » : aubergine `#462639`, orchidée `#f3bbca`, rubis `#63001f`, rose clair `#fbeaef`, rose filet `#ead3da`, navy `#131936`, navy doux `#50546b`, blanc `#ffffff`.
 - Préfère les variables sémantiques (`--color-text-primary`, `--color-text-secondary`, `--color-text-brand`, `--color-bg-surface`…) quand elles existent.
 - Si la maquette utilise une nouvelle couleur, ajoute-la d'abord dans `tokens.css` avec le nom de la variable Figma.
@@ -61,6 +66,10 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Liens externes (articles, YouTube…) : ils s'ouvrent dans un nouvel onglet (`target="_blank" rel="noopener"`). Icône décorative (`alt=""`), et « (site externe, nouvel onglet) » ajouté au nom accessible (texte `visuellement-cache`).
 - Ligne article : **seul le lien « Lire sur UX Republic » est cliquable** (choix d'Anaëlle, différent du composant Figma où le titre était le lien). Le titre de l'article est ajouté au nom accessible en texte `visuellement-cache`, pour que chaque lien ait un nom unique. Survol = soulignement plus épais ; focus = contour rubis 2 px.
 - Focus visible partout : anneau 2 px blanc + 3 px rubis.
+- Études de cas :
+  - Sommaire : `<nav aria-labelledby>` avec un titre `<h2>`. En desktop, colonne collante ; en mobile, bouton « Sommaire de l'étude » (`aria-expanded`) qui ouvre la liste (Échap et clic extérieur ferment). Le lien de la partie en cours porte `aria-current="true"`.
+  - Carrousel (mobile) : boutons ronds 48 × 48 avec `aria-label` « Écran précédent / suivant » ; au premier / dernier écran, `aria-disabled="true"` et opacité 40 %. Compteur « Écran 1 sur 3 » en `aria-live="polite"`. En desktop, une seule image montre tous les écrans.
+  - Tableau « Indicateurs à suivre » : un vrai `<table>` (un `<tbody>` par objectif), réorganisé en groupes en mobile.
 - Hiérarchie des titres : un seul `<h1>` par page, puis `<h2>` par section, `<h3>` dans les cartes.
 
 ## Vérifier son travail
@@ -71,6 +80,6 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 
 ## Reste à faire (repéré par `À FAIRE` dans le code)
 
-- Liens des études de cas et du profil LinkedIn.
+- Liens des études de cas Biocoop et Veolia (et « Projet suivant » de la page CEA), et du profil LinkedIn.
 - Ajouter le PDF du CV (`cv-anaelle-staelen.pdf`) et son poids dans le nom accessible.
-- Pages suivantes : études de cas, page « Articles et talks ».
+- Pages suivantes : études de cas Biocoop et Veolia (réutiliser `css/etude-de-cas.css` et `js/etude-de-cas.js`), page « Articles et talks ».
