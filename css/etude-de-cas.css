@@ -32,6 +32,7 @@
 /* Petit titre gris au-dessus d'une liste (« Les scénarios testés »…).
    Espacement des lettres +4 % : valeur de la maquette, sans style nommé. */
 .sous-partie__titre {
+  margin: 0; /* utile quand c'est un <h4> (le navigateur lui ajoute une marge) */
   font: var(--style-label);
   font-variation-settings: var(--reglages-dm-sans);
   letter-spacing: 0.04em;
@@ -1402,5 +1403,26 @@
   .solution__paire img {
     height: 340px;
     object-fit: cover;
+  }
+}
+
+
+/* =========================================================
+   19. ÉLÉMENTS PROPRES À L'ÉTUDE DE CAS VEOLIA
+   ========================================================= */
+
+/* Titre de partie plus petit (« Contexte » de Veolia) :
+   Heading/S en desktop, réduit à 24 px en mobile */
+.partie__titre--petit {
+  font: 400 24px/1.15 var(--font-titre);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-s-ls);
+}
+
+@media (min-width: 1024px) {
+  .partie__titre--petit {
+    font: var(--style-heading-s);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-heading-s-ls);
   }
 }
