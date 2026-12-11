@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biocoop : faire du site la vitrine d’une coopérative engagée · Anaëlle Staelen</title>
+  <meta name="description" content="Étude de cas : refondre la page d’accueil, l’arborescence et l’éditorial du site Biocoop, avec UX Republic.">
+
+  <!-- Polices de la maquette Figma (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Instrument+Serif&display=swap">
+
+  <!-- 1. Couleurs et styles de texte, 2. styles communs (nav, pied de page…),
+       3. styles propres aux études de cas -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/etude-de-cas.css">
+
+  <!-- Menus (communs à toutes les pages) + sommaire de l'étude de cas -->
+  <script src="js/menu.js" defer></script>
+  <script src="js/etude-de-cas.js" defer></script>
+</head>
+<body>
+
+  <!-- Lien d'évitement : invisible, il apparaît au 1er appui sur Tab -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- =====================================================
+       NAVIGATION (composant « Layout/Nav », version claire)
+       ===================================================== -->
+  <header class="nav nav--claire">
+    <a class="nav__logo" href="index.html">Anaëlle Staelen</a>
+
+    <nav class="nav__liens" aria-label="Navigation principale">
+      <ul>
+        <li class="nav__projets">
+          <button class="nav__lien nav__bouton-projets" type="button" aria-expanded="false" aria-controls="menu-projets">
+            Projets
+            <img src="images/chevron-navy.svg" alt="" width="12" height="12">
+          </button>
+
+          <ul class="menu-projets" id="menu-projets" hidden>
+            <li>
+              <a class="menu-projets__lien" href="etude-de-cas-cea.html">
+                <img src="images/projet-cea.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">CEA, Bureau numérique</span>
+                  <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <!-- aria-current : indique aux lecteurs d'écran que c'est la page affichée -->
+              <a class="menu-projets__lien" href="etude-de-cas-biocoop.html" aria-current="page">
+                <img src="images/projet-biocoop.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Biocoop, avec UX Republic</span>
+                  <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
+                </span>
+              </a>
+            </li>
+            <!-- À FAIRE : lien de l'étude de cas Veolia quand elle existera -->
+            <li>
+              <a class="menu-projets__lien" href="#">
+                <img src="images/projet-veolia.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Veolia Franciliane</span>
+                  <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li><a class="nav__lien" href="index.html#articles">Articles</a></li>
+        <!-- À FAIRE : déposer le PDF du CV dans le dossier et indiquer son poids (ex. « PDF, 240 Ko ») -->
+        <li><a class="nav__lien" href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">Menu</button>
+  </header>
+
+  <!-- =====================================================
+       MENU MOBILE (identique à la page d'accueil)
+       ===================================================== -->
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <div class="menu-mobile__barre">
+      <a class="menu-mobile__logo" href="index.html">Anaëlle Staelen</a>
+      <button class="menu-mobile__fermer" type="button">
+        Fermer
+        <img src="images/fermer.svg" alt="" width="18" height="18">
+      </button>
+    </div>
+
+    <nav class="menu-mobile__nav" aria-label="Navigation principale">
+      <ul>
+        <li class="menu-mobile__item">
+          <button class="menu-mobile__lien menu-mobile__bouton-projets" type="button" aria-expanded="true" aria-controls="sous-menu-projets">
+            Projets
+            <img src="images/chevron-menu-mobile.svg" alt="" width="22" height="22">
+          </button>
+          <ul class="menu-mobile__sous-menu" id="sous-menu-projets">
+            <li>
+              <a class="menu-mobile__projet" href="etude-de-cas-cea.html">
+                <img src="images/projet-cea.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">CEA, Bureau numérique</span>
+                  <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-mobile__projet" href="etude-de-cas-biocoop.html" aria-current="page">
+                <img src="images/projet-biocoop.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Biocoop, avec UX Republic</span>
+                  <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-mobile__projet" href="#">
+                <img src="images/projet-veolia.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Veolia Franciliane</span>
+                  <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="index.html#articles">Articles</a></li>
+        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu-mobile__contact">
+      <p>Me contacter</p>
+      <a href="mailto:anaellestaelen@gmail.com">anaellestaelen@gmail.com</a>
+      <!-- À FAIRE : mettre l'adresse de ton profil LinkedIn -->
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- =====================================================
+         1. INTRO
+         ===================================================== -->
+    <div class="intro">
+      <a class="intro__retour" href="index.html#projets">← Tous les projets</a>
+      <h1 class="intro__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</h1>
+      <p class="intro__meta">Biocoop avec UX Republic, page d’accueil, arborescence et éditorial</p>
+    </div>
+
+    <!-- Visuel principal : une image desktop (large), une image mobile -->
+    <picture class="visuel-principal">
+      <source media="(min-width: 1024px)" srcset="images/biocoop/hero.jpg" width="1280" height="640">
+      <img src="images/biocoop/hero-mobile.jpg" width="350" height="175"
+           alt="La nouvelle page d’accueil du site Biocoop affichée sur un ordinateur et un téléphone.">
+    </picture>
+
+    <!-- =====================================================
+         2. À PROPOS DU PROJET
+         ===================================================== -->
+    <div class="a-propos">
+      <div class="a-propos__colonnes">
+        <div class="a-propos__bloc">
+          <h2 class="etiquette-section">Pour qui</h2>
+          <p>Les visiteurs du site Biocoop : clients qui font leurs courses en ligne ou en magasin, curieux du bio en quête de conseils.</p>
+        </div>
+        <div class="a-propos__bloc">
+          <h2 class="etiquette-section">Objectif</h2>
+          <p>Faire de la page d’accueil la vitrine des valeurs de Biocoop, structurer de manière logique la partie institutionnelle, donner envie de découvrir les contenus éditoriaux, tout en orientant les visiteurs vers les magasins et les courses en ligne.</p>
+        </div>
+      </div>
+
+      <!-- Fiche technique : une liste de « terme : valeur » (<dl>) -->
+      <dl class="fiche-technique">
+        <div>
+          <dt>Rôle</dt>
+          <dd>Product Designer</dd>
+        </div>
+        <div>
+          <dt>Durée</dt>
+          <dd>6 mois</dd>
+        </div>
+        <div>
+          <dt>Équipe</dt>
+          <!-- <br> : un membre de l'équipe par ligne, comme dans la maquette -->
+          <dd>Chef de projet<br>Équipe marketing<br>Développeur</dd>
+        </div>
+        <div>
+          <dt>Outils</dt>
+          <dd>Figma, FigJam, Post-it, Stylo et Papier</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- =====================================================
+         CORPS : sommaire (à gauche, collant) + contenu
+         ===================================================== -->
+    <div class="corps">
+
+      <!-- Sommaire : colonne collante en desktop, menu repliable en mobile -->
+      <nav class="sommaire" aria-labelledby="titre-sommaire">
+        <h2 class="sommaire__titre" id="titre-sommaire">Sommaire</h2>
+        <button class="sommaire__bouton" type="button" aria-expanded="false" aria-controls="sommaire-liste">
+          Sommaire de l’étude
+          <img src="images/cea/chevron-sommaire.svg" alt="" width="16" height="16">
+        </button>
+        <ul class="sommaire__liste" id="sommaire-liste">
+          <li><a class="sommaire__lien" href="#contexte">Contexte</a></li>
+          <li><a class="sommaire__lien" href="#comprendre">Comprendre</a></li>
+          <li><a class="sommaire__lien" href="#decisions">Les décisions</a></li>
+          <li><a class="sommaire__lien" href="#solution">La solution</a></li>
+          <li><a class="sommaire__lien" href="#production">Production</a></li>
+          <li><a class="sommaire__lien" href="#indicateurs">Indicateurs à suivre</a></li>
+          <li><a class="sommaire__lien" href="#retiens">Ce que j’en retiens</a></li>
+        </ul>
+      </nav>
+
+      <div class="contenu">
+
+        <!-- ---------- 3. Contexte ---------- -->
+        <section class="partie" id="contexte" aria-labelledby="titre-contexte">
+          <p class="etiquette-section">Contexte</p>
+          <h2 class="partie__titre" id="titre-contexte">Un site qui vendait des produits, mais ne racontait plus Biocoop.</h2>
+          <p class="partie__intro">La page d'accueil ressemblait à un site de recettes : on y cherchait l'inspiration, mais on perdait de vue les produits et les engagements qui font la force de Biocoop. Au fil du temps, les contenus institutionnels s'étaient entassés dans un « Qui sommes-nous ? » devenu fourre-tout, sans réelle cohérence ni réflexion pour inciter les visiteurs à en apprendre davantage sur Biocoop. Les pages de contenus éditoriaux (Actualités, Articles...) affichaient un fort taux de rebond, tandis que, côté équipes, publier du contenu éditorial dans Magento relevait du parcours du combattant.</p>
+        </section>
+
+        <!-- ---------- 4. Le défi (bloc aubergine) ---------- -->
+        <div class="bloc-fonce">
+          <p class="bloc-fonce__etiquette">Le défi</p>
+          <p class="defi__question">Comment faire d’un site e-commerce la vitrine d’une coopérative militante, sans que les produits écrasent le message, ni l’inverse ?</p>
+        </div>
+
+        <!-- ---------- 5. Comprendre ---------- -->
+        <section class="partie" id="comprendre" aria-labelledby="titre-comprendre">
+          <p class="etiquette-section">Comprendre</p>
+          <h2 class="partie__titre" id="titre-comprendre">Croiser les données, le marché et les équipes.</h2>
+          <p class="partie__intro">Analyse des comportements et intentions de recherche des utilisateurs à travers les données Analytics (partagées par l’équipe SEO) afin d'identifier des comportements et usages sur le site de Biocoop et en tirer des hypothèses.</p>
+
+          <!-- Point de départ : 3 chiffres issus de Google Search Console -->
+          <div class="point-de-depart">
+            <h3 class="etiquette-detail">Données Google search console</h3>
+            <ul class="point-de-depart__chiffres">
+              <li>
+                <p class="point-de-depart__nombre">92 000</p>
+                <p class="texte-courant">affichages « biocoop autour de moi » est une recherche fréquente et « Magasins » est la 2e page la plus visitée depuis Google, avec 54 000 clics.</p>
+              </li>
+              <li>
+                <p class="point-de-depart__nombre">85 à 100 %</p>
+                <p class="texte-courant">de taux de rebond sur plus de 120 pages actualités et/ou Articles (éditorial).</p>
+              </li>
+              <li>
+                <p class="point-de-depart__nombre">7 600</p>
+                <p class="texte-courant">recherches autour des valeurs de Biocoop, 0 en première page de Google pour Biocoop</p>
+              </li>
+            </ul>
+            <p class="etiquette-detail etiquette-detail--discrete">2024</p>
+          </div>
+
+          <p class="partie__intro">Sur cette base, j’ai animé 3 ateliers de co-conception avec les équipes Biocoop. À travers différentes méthodes de design collaboratif (User Story Mapping, Card Sorting et cartographie des parcours actuels et cibles), nous avons questionné l'organisation des contenus, identifié les points de friction et imaginé une expérience de navigation plus intuitive.</p>
+
+          <!-- Sources de la recherche : 4 chiffres clés -->
+          <ul class="chiffres chiffres--4">
+            <li class="chiffre">
+              <p class="chiffre__nombre">3</p>
+              <p class="chiffre__libelle">Ateliers</p>
+              <p class="chiffre__texte">Page d’accueil, arborescence, contenu éditorial</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">16</p>
+              <p class="chiffre__libelle">Sites analysés</p>
+              <p class="chiffre__texte">Enseignes bio, e-commerce, distribution, ONG</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">SEO</p>
+              <p class="chiffre__libelle">Données</p>
+              <p class="chiffre__texte">Pages les plus visitées, mots-clés, taux de rebond</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">7</p>
+              <p class="chiffre__libelle">Participants</p>
+              <p class="chiffre__texte">Équipes Biocoop présentes</p>
+            </li>
+          </ul>
+
+          <!-- Photos des ateliers (visages floutés dans la maquette) -->
+          <figure class="ateliers">
+            <p class="etiquette-detail">En atelier avec les équipes Biocoop</p>
+            <div class="ateliers__grille">
+              <img src="images/biocoop/atelier-1.jpg" width="656" height="444" loading="lazy"
+                   alt="Une participante présente au tableau blanc l’arborescence imaginée en atelier.">
+              <div class="ateliers__colonne">
+                <img src="images/biocoop/atelier-2.jpg" width="320" height="210" loading="lazy"
+                     alt="Tableau blanc couvert de post-it : cartographie du parcours.">
+                <img src="images/biocoop/atelier-3.jpg" width="320" height="210" loading="lazy"
+                     alt="Croquis de page d’accueil dessiné au tableau blanc.">
+              </div>
+            </div>
+            <figcaption class="texte-courant">3 ateliers de co-conception avec les équipes Biocoop (marketing, e-commerce, communication)</figcaption>
+          </figure>
+
+          <ul class="grille-3">
+            <li class="carte-creme">
+              <p class="carte-creme__etiquette">Insight 01</p>
+              <h3 class="carte-creme__titre">On arrive par un besoin, pas par la marque.</h3>
+              <p class="carte-creme__texte">Les requêtes qui amènent du trafic portent sur des produits précis : sans gluten, vrac, graines de chia… L’accueil doit servir ce besoin concret.</p>
+            </li>
+            <li class="carte-creme">
+              <p class="carte-creme__etiquette">Insight 02</p>
+              <h3 class="carte-creme__titre">La proximité compte.</h3>
+              <p class="carte-creme__texte">« Biocoop autour de moi » et « Biocoop + ville » font partie des requêtes fortes : le réseau de magasins doit revenir au centre du site.</p>
+            </li>
+            <li class="carte-creme">
+              <p class="carte-creme__etiquette">Insight 03</p>
+              <h3 class="carte-creme__titre">L’envie d’apprendre existe, la forme ne suit pas.</h3>
+              <p class="carte-creme__texte">Le calendrier de saisonnalité attire, alors que les articles font fuir. Le problème n’est pas le fond, c’est l’expérience de lecture.</p>
+            </li>
+          </ul>
+
+          <!-- Verbatim : une phrase entendue en atelier -->
+          <figure class="verbatim">
+            <blockquote>
+              <p>« La navigation doit être entièrement repensée pour équilibrer les besoins des consommateurs et le militantisme. »</p>
+            </blockquote>
+            <figcaption>— Équipe Biocoop, atelier arborescence</figcaption>
+          </figure>
+        </section>
+
+        <!-- ---------- 5b. Benchmark (pas dans le sommaire, comme dans la maquette) ---------- -->
+        <section class="benchmark" aria-labelledby="titre-benchmark">
+          <p class="etiquette-detail">Benchmark, 16 sites analysés</p>
+          <h2 class="benchmark__titre" id="titre-benchmark">Chercher au-delà du bio : 16 sites, 5 règles qui ont guidé mes décisions.</h2>
+          <p class="texte-courant">Enseignes bio, e-commerce, grande distribution et ONG : j’ai analysé la page d’accueil, la navigation et les contenus éditoriaux de 16 sites, dont Greenweez, La Vie Claire, Naturalia, La Fourche, Leroy Merlin, Aroma-Zone, Patagonia et WWF...</p>
+
+          <figure class="figure">
+            <picture class="visuel">
+              <source media="(min-width: 1024px)" srcset="images/biocoop/benchmark.jpg" width="1000" height="400">
+              <img src="images/biocoop/benchmark-mobile.jpg" width="350" height="197" loading="lazy"
+                   alt="Slide du benchmark consacrée à Greenweez : points forts et points faibles de sa page d’accueil, en desktop et en mobile.">
+            </picture>
+            <figcaption>Exemple slide benchmark concurrentiel</figcaption>
+          </figure>
+
+          <div class="sous-partie">
+            <h3 class="sous-partie__titre">Les règles retenues</h3>
+            <ol class="scenarios">
+              <li><span class="scenarios__numero" aria-hidden="true">01</span> Pas de carrousel : un contenu fixe, lisible et accessible.</li>
+              <li><span class="scenarios__numero" aria-hidden="true">02</span> Un localisateur de magasins visible, écrit en toutes lettres.</li>
+              <li><span class="scenarios__numero" aria-hidden="true">03</span> Une navigation qui sépare clairement les courses et l’éditorial.</li>
+              <li><span class="scenarios__numero" aria-hidden="true">04</span> Des paragraphes courts : 5 à 6 lignes maximum sur desktop, 3 à 4 sur mobile.</li>
+              <li><span class="scenarios__numero" aria-hidden="true">05</span> Un encart produit relié à l’article, pour passer de la lecture à l’achat.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ---------- 6. Les décisions ----------
+             Pas de carrousel ici : une image desktop, une image mobile. -->
+        <section class="partie" id="decisions" aria-labelledby="titre-decisions">
+          <p class="etiquette-section">Les décisions</p>
+          <h2 class="partie__titre" id="titre-decisions">Faire tenir l’engagement et les courses sur la même page.</h2>
+
+          <div class="decisions">
+
+            <!-- Décision 01 -->
+            <div class="decision">
+              <h3 class="decision__titre">Une page d’accueil à 360°</h3>
+              <p class="decision__texte">Valeurs, produits et magasins sur une même page, sans carrousel. Le point d’entrée « Commencer mes courses » propose un champ ville et la géolocalisation pour trouver son magasin tout de suite.</p>
+              <div class="encart-donnees">
+                <p class="etiquette-detail">Ce que disaient les données</p>
+                <p class="texte-courant">Les recettes ne pesaient que 0,5 % des clics du site, les produits 57 %.</p>
+              </div>
+              <picture class="visuel">
+                <source media="(min-width: 1024px)" srcset="images/biocoop/decision-1.jpg" width="1000" height="440">
+                <img src="images/biocoop/decision-1-mobile.jpg" width="350" height="154" loading="lazy"
+                     alt="Wireframes de la nouvelle page d’accueil en desktop et en mobile, à côté des croquis papier réalisés en atelier.">
+              </picture>
+            </div>
+
+            <!-- Décision 02 -->
+            <div class="decision">
+              <h3 class="decision__titre">Séparer « faire ses courses » et « comprendre Biocoop »</h3>
+              <p class="decision__texte">Une nouvelle barre de navigation distingue l’offre e-commerce des contenus institutionnels, qui sortent enfin du « Qui sommes-nous ? » fourre-tout.</p>
+              <picture class="visuel">
+                <source media="(min-width: 1024px)" srcset="images/biocoop/decision-2.jpg" width="1000" height="440">
+                <img src="images/biocoop/decision-2-mobile.jpg" width="350" height="298" loading="lazy"
+                     alt="Card sorting en post-it et nouvelle arborescence du site qui en découle.">
+              </picture>
+            </div>
+
+            <!-- Décision 03 -->
+            <div class="decision">
+              <h3 class="decision__titre">Un éditorial qui donne envie de lire, puis mène au produit</h3>
+              <p class="decision__texte">Un éditorial lisible sur mobile comme sur desktop : j’ai livré des templates responsives aux paragraphes courts et aérés, et rédigé un guide de bonnes pratiques pour l’éditorial web.</p>
+              <picture class="visuel">
+                <source media="(min-width: 1024px)" srcset="images/biocoop/decision-3.jpg" width="1000" height="440">
+                <img src="images/biocoop/decision-3-mobile.jpg" width="350" height="163" loading="lazy"
+                     alt="Template d’article éditorial en desktop et en mobile, avec un encart produit relié à l’article.">
+              </picture>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ---------- 7. La solution ---------- -->
+        <section class="partie" id="solution" aria-labelledby="titre-solution">
+          <p class="etiquette-section">La solution</p>
+          <h2 class="partie__titre" id="titre-solution">Une page d’accueil qui raconte Biocoop et mène aux courses.</h2>
+
+          <div class="grille-2 solution__paire">
+            <picture class="visuel">
+              <img src="images/biocoop/solution-1.jpg" width="488" height="340" loading="lazy"
+                   alt="La nouvelle page d’accueil Biocoop sur ordinateur, tablette et téléphone.">
+            </picture>
+            <picture class="visuel">
+              <img src="images/biocoop/solution-2.jpg" width="488" height="340" loading="lazy"
+                   alt="Trois téléphones affichant la page d’accueil mobile, jusqu’à la rubrique « Nos engagements ».">
+            </picture>
+          </div>
+
+          <ol class="grille-3 annotations annotations--sobres">
+            <li>
+              <span class="annotations__numero" aria-hidden="true">01</span>
+              <div>
+                <p>Section dans le hero : « Commencer mes courses ».</p>
+                <p>Permettre d’accéder rapidement aux informations essentielles et inciter les utilisateurs à faire leurs courses en ligne ou à se rendre directement en magasin.</p>
+              </div>
+            </li>
+            <li>
+              <span class="annotations__numero" aria-hidden="true">02</span>
+              <div>
+                <p>Mise en valeur des rubriques de Biocoop, au-delà des produits de consommation.</p>
+                <p>Les rendre plus visibles, accessibles et facilement identifiables, afin d’inciter les visiteurs à découvrir l’univers de Biocoop, ses valeurs, ses engagements et ses initiatives.</p>
+              </div>
+            </li>
+            <li>
+              <span class="annotations__numero" aria-hidden="true">03</span>
+              <div>
+                <p>Rééquilibrer la page d'accueil pour mettre en avant, au même niveau, les produits, les engagements de l'enseigne et des conseils utiles au quotidien.</p>
+                <p>Le visiteur découvre ainsi une marque qui lui parle, pas seulement un endroit où trouver une recette.</p>
+              </div>
+            </li>
+          </ol>
+
+          <picture class="visuel">
+            <source media="(min-width: 1024px)" srcset="images/biocoop/solution-3.jpg" width="1000" height="425">
+            <img src="images/biocoop/solution-3-mobile.jpg" width="350" height="149" loading="lazy"
+                 alt="Le nouveau menu en deux parties, « Faire ses courses » et « Contenu éditorial », et sa version mobile.">
+          </picture>
+        </section>
+
+        <!-- ---------- 7b. Production ---------- -->
+        <section class="partie partie--production" id="production" aria-labelledby="titre-production">
+          <div class="partie__entete">
+            <p class="etiquette-section">De la maquette à la production</p>
+            <h2 class="partie__titre" id="titre-production">Une maquette pensée pour être livrée, puis tenue par Biocoop.</h2>
+            <p class="partie__intro">Pour que chaque bloc reste dans les possibilités natives de PageBuilder, j'ai conçu les maquettes avec les développeurs et l'intégrateur Magento. Résultat : le macro-chiffrage a confirmé une solution réaliste, avec peu de développement sur mesure et une simple formation pour rendre les équipes autonomes.</p>
+          </div>
+
+          <ul class="chiffres chiffres--3">
+            <li class="chiffre">
+              <p class="chiffre__nombre">12 j</p>
+              <p class="chiffre__libelle">Développement estimé</p>
+              <p class="chiffre__texte">Navigation, « Commencer mes courses », newsletter, adaptation mobile</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">PageBuilder</p>
+              <p class="chiffre__libelle">Outil</p>
+              <p class="chiffre__texte">Des blocs natifs Magento, sans développement spécifique</p>
+            </li>
+            <li class="chiffre">
+              <p class="chiffre__nombre">1 j</p>
+              <p class="chiffre__libelle">Formation</p>
+              <p class="chiffre__texte">Pour rendre les équipes autonomes sur leurs pages éditoriales</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ---------- 8. Indicateurs à suivre ----------
+             Un vrai tableau : en desktop, 3 colonnes ;
+             en mobile, chaque objectif devient un petit groupe. -->
+        <section class="partie" id="indicateurs" aria-labelledby="titre-indicateurs">
+          <p class="etiquette-section">Indicateurs à suivre</p>
+          <h2 class="partie__titre" id="titre-indicateurs">Ce que j’aurais mesuré.</h2>
+          <p class="partie__intro">Voici les indicateurs que j’aurais suivis, et le signal attendu pour chacun.</p>
+
+          <table class="indicateurs">
+            <thead>
+              <tr>
+                <th scope="col">Objectif</th>
+                <th scope="col">Indicateur</th>
+                <th scope="col">Signal attendu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="3">Page d’accueil</th>
+                <td>Profondeur de scroll</td>
+                <td>↑ En hausse</td>
+              </tr>
+              <tr>
+                <td>Clics par bloc</td>
+                <td>→ Équilibré</td>
+              </tr>
+              <tr>
+                <td>Clics vers les produits</td>
+                <td>↑ En hausse</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="3">Éditorial</th>
+                <td>Taux de rebond des articles</td>
+                <td>↓ En baisse (départ 85–100 %)</td>
+              </tr>
+              <tr>
+                <td>Profondeur de lecture</td>
+                <td>↑ En hausse</td>
+              </tr>
+              <tr>
+                <td>Clics d’un article vers un produit</td>
+                <td>↑ En hausse</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ---------- 9. Ce que j'en retiens ---------- -->
+        <section class="partie" id="retiens" aria-labelledby="titre-retiens">
+          <p class="etiquette-section">Ce que j’en retiens</p>
+          <h2 class="partie__titre" id="titre-retiens">Défendre l'utilisateur</h2>
+          <p class="partie__intro">Avec les équipes marketing, j'ai appris qu'un choix de conception doit être démontré, pas seulement proposé. En m'appuyant sur les données et les insights recueillis, j'ai peu à peu fait reconnaître la valeur de la recherche, pour que les décisions soient guidées par les utilisateurs plutôt que par les préférences internes.</p>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- =====================================================
+         10. PROJET SUIVANT
+         ===================================================== -->
+    <div class="projet-suivant">
+      <p class="projet-suivant__etiquette">Projet suivant</p>
+      <!-- À FAIRE : remplacer « # » par le lien de l'étude de cas Veolia quand elle existera -->
+      <a class="projet-suivant__lien" href="#">Deux portails, trois publics : ouvrir les données de l’eau à chaque partenaire</a>
+    </div>
+
+  </main>
+
+  <!-- =====================================================
+       PIED DE PAGE (identique à la page d'accueil)
+       ===================================================== -->
+  <footer class="footer">
+    <div class="footer__cta">
+      <p class="footer__dispo">Ouverte à un poste de product designer en CDI, à Paris ou en hybride</p>
+      <h2 class="footer__titre">Construisons quelque chose<br> qui compte, ensemble.</h2>
+      <a class="footer__email" href="mailto:anaellestaelen@gmail.com">anaellestaelen@gmail.com</a>
+    </div>
+    <div class="footer__bas">
+      <p>© 2026 Anaëlle Staelen, product designer à Paris</p>
+      <ul class="footer__liens">
+        <!-- À FAIRE : mettre l'adresse de ton profil LinkedIn -->
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

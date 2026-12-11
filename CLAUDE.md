@@ -9,7 +9,8 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Pages de la maquette : 01 Accueil, 02 à 04 Études de cas (CEA, Biocoop, Veolia Franciliane), 05 Articles et talks, plus le menu mobile ouvert. Chaque page existe en desktop (1440 px) et en mobile (390 px).
 - Faites pour l'instant, en desktop et mobile :
   - **01 — Accueil** (`index.html`) ;
-  - **02 — Étude de cas CEA** (`etude-de-cas-cea.html`).
+  - **02 — Étude de cas CEA** (`etude-de-cas-cea.html`) ;
+  - **03 — Étude de cas Biocoop** (`etude-de-cas-biocoop.html`).
 
 ## La personne avec qui tu travailles
 
@@ -23,13 +24,14 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - N'ajoute pas de framework (React, Tailwind…) ni de dépendance sans le demander.
 - Structure des fichiers :
   - `index.html` : la page d'accueil
-  - `etude-de-cas-cea.html` : l'étude de cas CEA (modèle pour Biocoop et Veolia)
+  - `etude-de-cas-cea.html` : l'étude de cas CEA (modèle pour les autres études de cas)
+  - `etude-de-cas-biocoop.html` : l'étude de cas Biocoop
   - `css/tokens.css` : couleurs et styles de texte de Figma (la source de vérité)
   - `css/styles.css` : la mise en page commune et l'accueil, section par section
   - `css/etude-de-cas.css` : les styles des études de cas (nav claire, sommaire, carrousels…)
   - `js/menu.js` : ouverture et fermeture des menus (toutes les pages)
   - `js/etude-de-cas.js` : sommaire (repliable en mobile, partie en cours) et carrousels d'écrans
-  - `images/` : images et icônes exportées de Figma (`images/cea/` pour l'étude de cas CEA)
+  - `images/` : images et icônes exportées de Figma (`images/cea/` et `images/biocoop/` pour les études de cas)
 - Noms des classes CSS en français, au format `bloc__element--variante` (ex. `carte-projet__titre`).
 
 ## Règles de design (issues du fichier Figma)
@@ -80,6 +82,6 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 
 ## Reste à faire (repéré par `À FAIRE` dans le code)
 
-- Liens des études de cas Biocoop et Veolia (et « Projet suivant » de la page CEA), et du profil LinkedIn.
+- Lien de l'étude de cas Veolia (et « Projet suivant » de la page Biocoop), et du profil LinkedIn.
 - Ajouter le PDF du CV (`cv-anaelle-staelen.pdf`) et son poids dans le nom accessible.
-- Pages suivantes : études de cas Biocoop et Veolia (réutiliser `css/etude-de-cas.css` et `js/etude-de-cas.js`), page « Articles et talks ».
+- Pages suivantes : étude de cas Veolia (réutiliser `css/etude-de-cas.css` et `js/etude-de-cas.js`), page « Articles et talks ».

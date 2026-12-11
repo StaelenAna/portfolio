@@ -16,6 +16,7 @@ Pas de commande de build. Dossier publié : la racine du dépôt (`.`). Ces rég
 | --- | --- |
 | `index.html` | Page d'accueil (le contenu) |
 | `etude-de-cas-cea.html` | Étude de cas CEA |
+| `etude-de-cas-biocoop.html` | Étude de cas Biocoop |
 | `css/tokens.css` | Couleurs et styles de texte de Figma |
 | `css/styles.css` | Mise en page commune et accueil, mobile puis desktop |
 | `css/etude-de-cas.css` | Styles des études de cas |
