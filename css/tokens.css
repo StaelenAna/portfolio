@@ -1,0 +1,88 @@
+/* =========================================================
+   TOKENS : couleurs et styles de texte du fichier Figma
+   ---------------------------------------------------------
+   Ce fichier est la « source de vérité » du site.
+   Chaque nom reprend celui de la variable ou du style Figma.
+   Pour changer une couleur ou un style partout, on le change ICI.
+   ========================================================= */
+
+:root {
+  /* ---------- Palette « figue » (variables Figma figue/…) ---------- */
+  --figue-aubergine: #462639;
+  --figue-orchidee: #f3bbca;
+  --figue-rubis: #63001f;
+  --figue-rose-clair: #fbeaef;
+  --figue-rose-filet: #ead3da;
+  --figue-navy: #131936;
+  --figue-navy-doux: #50546b;
+  --figue-blanc: #ffffff;
+
+  /* ---------- Couleurs « sémantiques » (variables Figma color/…) ----------
+     Elles disent À QUOI sert une couleur, pas quelle couleur c'est. */
+  --color-bg-default: var(--figue-blanc);
+  --color-bg-surface: var(--figue-rose-clair);
+  --color-text-primary: var(--figue-navy);
+  --color-text-secondary: var(--figue-navy-doux);
+  --color-text-brand: var(--figue-rubis);
+  --color-text-on-brand: var(--figue-blanc);
+  --color-text-on-inverse: var(--figue-blanc);
+
+  /* ---------- Familles de polices ---------- */
+  --font-titre: "Fraunces", Georgia, serif;
+  --font-texte: "DM Sans", Arial, sans-serif;
+  --font-logo: "Instrument Serif", Georgia, serif;
+
+  /* Réglages spéciaux des polices dans Figma :
+     - Fraunces : SOFT 0, WONK 1
+     - DM Sans : taille optique (opsz) 14 */
+  --reglages-fraunces: "SOFT" 0, "WONK" 1;
+  --reglages-dm-sans: "opsz" 14;
+
+  /* =========================================================
+     STYLES DE TEXTE (styles Figma)
+     Chaque style = 2 variables :
+       --style-xxx      → graisse, taille / interligne, police
+       --style-xxx-ls   → espacement des lettres
+     Dans Figma l'espacement est en % : -1 % s'écrit -0.01em.
+
+     Utilisation dans styles.css :
+       font: var(--style-heading-m);
+       letter-spacing: var(--style-heading-m-ls);
+     ========================================================= */
+
+  /* Brand/Logo : Instrument Serif 26 / 115 % / -0,5 % */
+  --style-brand-logo: 400 26px/1.15 var(--font-logo);
+  --style-brand-logo-ls: -0.005em;
+
+  /* Display/L : Fraunces 80 / 100 % / -1,5 % */
+  --style-display-l: 400 80px/1 var(--font-titre);
+  --style-display-l-ls: -0.015em;
+
+  /* Display/M : Fraunces 40 / 110 % / -1 % */
+  --style-display-m: 400 40px/1.1 var(--font-titre);
+  --style-display-m-ls: -0.01em;
+
+  /* Heading/M : Fraunces 48 / 110 % / -1 % */
+  --style-heading-m: 400 48px/1.1 var(--font-titre);
+  --style-heading-m-ls: -0.01em;
+
+  /* Heading/S : Fraunces 32 / 115 % / -0,5 % */
+  --style-heading-s: 400 32px/1.15 var(--font-titre);
+  --style-heading-s-ls: -0.005em;
+
+  /* Heading/XS : Fraunces 24 / 110 % / -1 % */
+  --style-heading-xs: 400 24px/1.1 var(--font-titre);
+  --style-heading-xs-ls: -0.01em;
+
+  /* Body/L : DM Sans 20 / 150 % */
+  --style-body-l: 400 20px/1.5 var(--font-texte);
+
+  /* Body/M : DM Sans 16 / 155 % */
+  --style-body-m: 400 16px/1.55 var(--font-texte);
+
+  /* Label : DM Sans Medium 16 / 140 % / +2 %
+     (texte utilisé partout dans la maquette sans style nommé :
+     navigation, étiquettes, informations sous les titres) */
+  --style-label: 500 16px/1.4 var(--font-texte);
+  --style-label-ls: 0.02em;
+}

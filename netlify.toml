@@ -1,0 +1,11 @@
+# Réglages Netlify (hébergement du site)
+# ---------------------------------------------------------
+# Ce site est en HTML / CSS / JavaScript simples : il n'y a rien à
+# « construire » (pas de commande de build). Netlify met simplement
+# en ligne les fichiers tels qu'ils sont dans le dépôt.
+
+[build]
+  # Dossier à mettre en ligne : la racine du dépôt (là où est index.html)
+  publish = "."
+  # Pas de commande de build
+  command = ""

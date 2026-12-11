@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anaëlle Staelen, product designer à Paris</title>
+  <meta name="description" content="Portfolio d'Anaëlle Staelen, product designer à Paris : 6 ans de produit, des interfaces intuitives qui simplifient la vie de tous.">
+
+  <!-- Polices de la maquette Figma (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Instrument+Serif&display=swap">
+
+  <!-- 1. Les couleurs et styles de texte de Figma, 2. la mise en page -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Le menu (ouvrir / fermer). « defer » = chargé après le HTML -->
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+
+  <!-- Lien d'évitement : invisible, il apparaît au 1er appui sur Tab -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- =====================================================
+       NAVIGATION (composant Figma « Layout/Nav »)
+       ===================================================== -->
+  <header class="nav">
+    <a class="nav__logo" href="index.html">Anaëlle Staelen</a>
+
+    <!-- Version desktop : liens visibles -->
+    <nav class="nav__liens" aria-label="Navigation principale">
+      <ul>
+        <li class="nav__projets">
+          <button class="nav__lien nav__bouton-projets" type="button" aria-expanded="false" aria-controls="menu-projets">
+            Projets
+            <img src="images/chevron.svg" alt="" width="12" height="12">
+          </button>
+
+          <!-- Menu déroulant « Projets » (composant Figma « Menu déroulant/Projets ») -->
+          <ul class="menu-projets" id="menu-projets" hidden>
+            <!-- À FAIRE : remplacer les « # » par les liens des études de cas quand elles existeront -->
+            <li>
+              <a class="menu-projets__lien" href="#">
+                <img src="images/projet-cea.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">CEA, Bureau numérique</span>
+                  <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-projets__lien" href="#">
+                <img src="images/projet-biocoop.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Biocoop, avec UX Republic</span>
+                  <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-projets__lien" href="#">
+                <img src="images/projet-veolia.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Veolia Franciliane</span>
+                  <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li><a class="nav__lien" href="#articles">Articles</a></li>
+        <!-- À FAIRE : déposer le PDF du CV dans le dossier et indiquer son poids (ex. « PDF, 240 Ko ») -->
+        <li><a class="nav__lien" href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </nav>
+
+    <!-- Version mobile : un bouton « Menu » -->
+    <button class="nav__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">Menu</button>
+  </header>
+
+  <!-- =====================================================
+       MENU MOBILE (maquette Figma « Menu mobile — ouvert »)
+       ===================================================== -->
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <div class="menu-mobile__barre">
+      <a class="menu-mobile__logo" href="index.html">Anaëlle Staelen</a>
+      <button class="menu-mobile__fermer" type="button">
+        Fermer
+        <img src="images/fermer.svg" alt="" width="18" height="18">
+      </button>
+    </div>
+
+    <nav class="menu-mobile__nav" aria-label="Navigation principale">
+      <ul>
+        <li class="menu-mobile__item">
+          <button class="menu-mobile__lien menu-mobile__bouton-projets" type="button" aria-expanded="true" aria-controls="sous-menu-projets">
+            Projets
+            <img src="images/chevron-menu-mobile.svg" alt="" width="22" height="22">
+          </button>
+          <ul class="menu-mobile__sous-menu" id="sous-menu-projets">
+            <li>
+              <a class="menu-mobile__projet" href="#">
+                <img src="images/projet-cea.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">CEA, Bureau numérique</span>
+                  <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-mobile__projet" href="#">
+                <img src="images/projet-biocoop.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Biocoop, avec UX Republic</span>
+                  <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-mobile__projet" href="#">
+                <img src="images/projet-veolia.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Veolia Franciliane</span>
+                  <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="#articles">Articles</a></li>
+        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu-mobile__contact">
+      <p>Me contacter</p>
+      <a href="mailto:anaellestaelen@gmail.com">anaellestaelen@gmail.com</a>
+      <!-- À FAIRE : mettre l'adresse de ton profil LinkedIn -->
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- =====================================================
+         HERO (section d'accueil, fond aubergine)
+         ===================================================== -->
+    <section class="hero">
+      <div class="hero__composition">
+
+        <div class="hero__textes">
+          <p class="hero__role">Product designer à Paris</p>
+          <p class="hero__experience">6 ans de produit</p>
+          <h1 class="hero__titre">
+            <span class="hero__titre-1">Transformer une idée en interface</span>
+            <span class="hero__titre-2">intuitive, qui simplifie la vie de tous.</span>
+          </h1>
+        </div>
+
+        <div class="hero__illustration">
+          <div class="hero__illustration-cadre">
+            <!-- Dessin de Paris : une version desktop, une version mobile -->
+            <picture class="hero__paris">
+              <source media="(min-width: 1024px)" srcset="images/paris.svg">
+              <img src="images/paris-mobile.svg" alt="">
+            </picture>
+
+            <div class="hero__photo">
+              <div class="hero__photo-cadre">
+                <img src="images/photo-anaelle.png" alt="Portrait d'Anaëlle Staelen">
+              </div>
+            </div>
+
+            <picture class="hero__fleche">
+              <source media="(min-width: 1024px)" srcset="images/fleche-salut.svg">
+              <img src="images/fleche-salut-mobile.svg" alt="">
+            </picture>
+
+            <p class="hero__salut"><span>salut, moi c'est Anaëlle</span></p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PROJETS SÉLECTIONNÉS (composant Figma « Card/Project »)
+         ===================================================== -->
+    <section class="projets" id="projets" aria-labelledby="titre-projets">
+      <h2 class="titre-section" id="titre-projets">Projets sélectionnés</h2>
+
+      <ul class="projets__grille">
+        <!-- À FAIRE : remplacer les « # » par les liens des études de cas -->
+        <li>
+          <a class="carte-projet" href="#">
+            <img class="carte-projet__visuel" src="images/projet-cea.png" alt="" width="620" height="420">
+            <h3 class="carte-projet__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</h3>
+            <p class="carte-projet__tags">CEA, Bureau numérique, archivage électronique</p>
+          </a>
+        </li>
+        <li>
+          <a class="carte-projet" href="#">
+            <img class="carte-projet__visuel" src="images/projet-biocoop.png" alt="" width="620" height="420">
+            <h3 class="carte-projet__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</h3>
+            <p class="carte-projet__tags">Biocoop avec UX Republic, page d’accueil, arborescence et éditorial</p>
+          </a>
+        </li>
+        <li>
+          <a class="carte-projet" href="#">
+            <img class="carte-projet__visuel" src="images/projet-veolia.png" alt="" width="620" height="420">
+            <h3 class="carte-projet__titre">Ouvrir les données de l’eau à chaque partenaire</h3>
+            <p class="carte-projet__tags">Veolia Franciliane, portails SEDIF et tiers</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- =====================================================
+         ARTICLES & WEBINAIRES
+         ===================================================== -->
+    <section class="articles" id="articles" aria-labelledby="titre-articles">
+      <div class="articles__entete">
+        <h2 class="titre-section" id="titre-articles">Mes contributions à la communauté design</h2>
+        <!-- À FAIRE : lien vers la page « Articles et talks » -->
+        <a class="articles__tous" href="#">Voir tous les articles et talks</a>
+      </div>
+
+      <div class="articles__contenu">
+
+        <!-- Carte webinaire (composant Figma « Card/Webinar ») -->
+        <article class="carte-webinaire">
+          <div class="carte-webinaire__vignette">
+            <img class="carte-webinaire__image" src="images/webinaire-vignette.png" alt="">
+            <img class="carte-webinaire__play" src="images/play.svg" alt="" width="64" height="64">
+          </div>
+          <div class="carte-webinaire__corps">
+            <div class="meta">
+              <span class="etiquette etiquette--orchidee">Webinaire</span>
+              <span class="meta__texte">45 min, UX Republic</span>
+            </div>
+            <h3>Économie de l’attention : Repenser la performance à travers le design éthique</h3>
+            <p>Chaque jour, notre attention est le bien le plus précieux que les écrans se disputent. Mais si le design peut la capter, il peut et doit surtout la protéger et la respecter.</p>
+            <!-- À FAIRE : lien YouTube du replay -->
+            <a class="lien-externe lien-externe--blanc" href="#">
+              Voir le replay sur YouTube<span class="visuellement-cache"> : Économie de l’attention (site externe)</span>
+              <img src="images/lien-externe-blanc.svg" alt="" width="14" height="14">
+            </a>
+          </div>
+        </article>
+
+        <!-- Liste d'articles (composant Figma « Row/Article ») -->
+        <!-- À FAIRE : liens vers les articles sur le blog UX Republic -->
+        <ul class="liste-articles">
+          <li class="ligne-article">
+            <div class="meta">
+              <span class="etiquette">Article</span>
+              <span class="meta__texte">Blog UX Republic, août 2025</span>
+            </div>
+            <h3>
+              <a class="ligne-article__lien" href="#">La méthode de test Wizard of Oz pour simuler des services complexes<span class="visuellement-cache"> (site externe)</span></a>
+            </h3>
+            <p class="ligne-article__pied">
+              <span class="lien-externe">Lire sur UX Republic <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></span>
+              <span class="meta__texte">6 min de lecture</span>
+            </p>
+          </li>
+          <li class="ligne-article">
+            <div class="meta">
+              <span class="etiquette">Article</span>
+              <span class="meta__texte">Blog UX Republic, juin 2025</span>
+            </div>
+            <h3>
+              <a class="ligne-article__lien" href="#">Les bonnes pratiques pour créer du contenu éditorial sur le web<span class="visuellement-cache"> (site externe)</span></a>
+            </h3>
+            <p class="ligne-article__pied">
+              <span class="lien-externe">Lire sur UX Republic <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></span>
+              <span class="meta__texte">8 min de lecture</span>
+            </p>
+          </li>
+          <li class="ligne-article">
+            <div class="meta">
+              <span class="etiquette">Article</span>
+              <span class="meta__texte">Blog UX Republic, juin 2025</span>
+            </div>
+            <h3>
+              <a class="ligne-article__lien" href="#">Les personas sont-ils toujours d’actualité en 2025 ?<span class="visuellement-cache"> (site externe)</span></a>
+            </h3>
+            <p class="ligne-article__pied">
+              <span class="lien-externe">Lire sur UX Republic <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></span>
+              <span class="meta__texte">4 min de lecture</span>
+            </p>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         APPROCHE (« Ma façon de travailler »)
+         ===================================================== -->
+    <section class="approche" aria-labelledby="titre-approche">
+      <h2 class="approche__surtitre" id="titre-approche">Ma façon de travailler</h2>
+      <ol class="approche__etapes">
+        <li class="approche__etape">
+          <span class="approche__numero" aria-hidden="true">01</span>
+          <h3 class="approche__titre">Comprendre</h3>
+          <p>Entretiens, données, ateliers : je commence par les vrais problèmes des utilisateurs et du métier.</p>
+        </li>
+        <li class="approche__etape">
+          <span class="approche__numero" aria-hidden="true">02</span>
+          <h3 class="approche__titre">Explorer</h3>
+          <p>Je prototype vite et souvent, pour tester les idées avant de les polir.</p>
+        </li>
+        <li class="approche__etape">
+          <span class="approche__numero" aria-hidden="true">03</span>
+          <h3 class="approche__titre">Livrer</h3>
+          <p>Je travaille main dans la main avec les devs jusqu'à la mise en production, et après.</p>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       PIED DE PAGE (composant Figma « Layout/Footer »)
+       ===================================================== -->
+  <footer class="footer">
+    <div class="footer__cta">
+      <p class="footer__dispo">Ouverte à un poste de product designer en CDI, à Paris ou en hybride</p>
+      <h2 class="footer__titre">Construisons quelque chose<br> qui compte, ensemble.</h2>
+      <a class="footer__email" href="mailto:anaellestaelen@gmail.com">anaellestaelen@gmail.com</a>
+    </div>
+    <div class="footer__bas">
+      <p>© 2026 Anaëlle Staelen, product designer à Paris</p>
+      <ul class="footer__liens">
+        <!-- À FAIRE : mettre l'adresse de ton profil LinkedIn -->
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Filtre SVG : dessine le contour blanc « autocollant » autour de la photo
+       (8 ombres blanches décalées, comme dans Figma). Invisible en soi. -->
+  <svg class="visuellement-cache" aria-hidden="true" focusable="false">
+    <filter id="contour-blanc" primitiveUnits="objectBoundingBox" x="-0.1" y="-0.1" width="1.2" height="1.2">
+      <feOffset in="SourceAlpha" dx="-0.0237" dy="0.0085" result="o1"/>
+      <feOffset in="SourceAlpha" dx="-0.0184" dy="0.0149" result="o2"/>
+      <feOffset in="SourceAlpha" dx="-0.0105" dy="0.0191" result="o3"/>
+      <feOffset in="SourceAlpha" dx="0" dy="0.0213" result="o4"/>
+      <feOffset in="SourceAlpha" dx="0.0105" dy="0.0191" result="o5"/>
+      <feOffset in="SourceAlpha" dx="0.0184" dy="0.0149" result="o6"/>
+      <feOffset in="SourceAlpha" dx="0.0237" dy="0.0085" result="o7"/>
+      <feOffset in="SourceAlpha" dx="0.0263" dy="0" result="o8"/>
+      <feMerge result="ombres">
+        <feMergeNode in="o1"/><feMergeNode in="o2"/><feMergeNode in="o3"/><feMergeNode in="o4"/>
+        <feMergeNode in="o5"/><feMergeNode in="o6"/><feMergeNode in="o7"/><feMergeNode in="o8"/>
+      </feMerge>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="ombres" operator="in" result="contour"/>
+      <feMerge>
+        <feMergeNode in="contour"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </svg>
+
+</body>
+</html>
