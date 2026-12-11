@@ -89,4 +89,4 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 
 ## Reste à faire (repéré par `À FAIRE` dans le code)
 
-- Page Veolia : photos du bloc « En atelier avec les équipes Franciliane » et partie « Le socle GED » (absentes de la maquette pour l'instant).
+- Rien pour l'instant : toutes les pages de la maquette sont faites.
