@@ -1,0 +1,76 @@
+# CLAUDE.md — Portfolio d'Anaëlle Staelen
+
+Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au début de chaque session.
+
+## Le projet
+
+- Portfolio de product designer, codé à partir de la maquette Figma :
+  https://www.figma.com/design/T6QVNylLHREHWG2G6InPnF (page « Portfolio »).
+- Pages de la maquette : 01 Accueil, 02 à 04 Études de cas (CEA, Biocoop, Veolia Franciliane), 05 Articles et talks, plus le menu mobile ouvert. Chaque page existe en desktop (1440 px) et en mobile (390 px).
+- Faite pour l'instant : **01 — Accueil** (`index.html`), desktop et mobile.
+
+## La personne avec qui tu travailles
+
+- Elle débute en code. **Explique chaque étape simplement**, en français, sans jargon (ou en expliquant le jargon).
+- Avant de modifier quelque chose, dis ce que tu vas faire et pourquoi ; après, dis comment le vérifier.
+- Préfère un code simple et lisible à un code « malin ». Commente le code en français.
+
+## Technique
+
+- **HTML, CSS et un peu de JavaScript, sans framework ni outil de build.** On ouvre `index.html` dans un navigateur et ça marche.
+- N'ajoute pas de framework (React, Tailwind…) ni de dépendance sans le demander.
+- Structure des fichiers :
+  - `index.html` : la page d'accueil
+  - `css/tokens.css` : couleurs et styles de texte de Figma (la source de vérité)
+  - `css/styles.css` : la mise en page, section par section
+  - `js/menu.js` : ouverture et fermeture des menus
+  - `images/` : images et icônes exportées de Figma
+- Noms des classes CSS en français, au format `bloc__element--variante` (ex. `carte-projet__titre`).
+
+## Règles de design (issues du fichier Figma)
+
+### Couleurs
+- Utilise **uniquement** les variables de `css/tokens.css`, jamais un code couleur écrit en dur dans `styles.css`.
+- Palette « figue » : aubergine `#462639`, orchidée `#f3bbca`, rubis `#63001f`, rose clair `#fbeaef`, rose filet `#ead3da`, navy `#131936`, navy doux `#50546b`, blanc `#ffffff`.
+- Préfère les variables sémantiques (`--color-text-primary`, `--color-text-secondary`, `--color-text-brand`, `--color-bg-surface`…) quand elles existent.
+- Si la maquette utilise une nouvelle couleur, ajoute-la d'abord dans `tokens.css` avec le nom de la variable Figma.
+
+### Styles de texte
+- Polices : **Fraunces** (titres), **DM Sans** (texte), **Instrument Serif** (logo), chargées depuis Google Fonts.
+- Styles Figma disponibles dans `tokens.css` : Brand/Logo, Display/L, Display/M, Heading/M, Heading/S, Heading/XS, Body/L, Body/M, et Label (DM Sans Medium 16).
+- Utilisation : `font: var(--style-heading-m);` puis `letter-spacing: var(--style-heading-m-ls);`.
+- **Toujours** ajouter juste après `font:` la ligne `font-variation-settings: var(--reglages-fraunces);` (titres) ou `var(--reglages-dm-sans);` (texte) : le raccourci `font` efface ces réglages.
+- L'espacement des lettres Figma est en % : -1 % s'écrit `-0.01em`.
+- Si une taille de la maquette ne correspond à aucun style, écris la valeur et indique-le dans un commentaire.
+
+### Mise en page
+- **Mobile d'abord** : on écrit les styles mobile, puis ce qui change en desktop dans `@media (min-width: 1024px)`.
+- Marges latérales : variable `--marge` (20 px en mobile, 80 px en desktop, contenu limité à 1280 px).
+- Respecte les espacements de la maquette au pixel près (padding, gap).
+
+### Images
+- Les images viennent de Figma (outil `download_assets` / `get_design_context`), téléchargées dans `images/`. Ne jamais laisser de lien temporaire `figma.com/api/mcp/asset/…` dans le code.
+- Images décoratives : `alt=""`. Photo et images porteuses de sens : un `alt` descriptif.
+
+## Accessibilité (règles des composants Figma)
+
+- Lien d'évitement « Aller au contenu » : premier élément focusable, vers `<main id="contenu" tabindex="-1">`.
+- Menu « Projets » : un `<button aria-expanded aria-controls>`, panneau = liste de liens (pas de `role="menu"`). Ouverture au clic / Entrée / Espace, pas au survol. Échap ferme et rend le focus au bouton ; clic à l'extérieur ferme.
+- Mobile : bouton « Menu » qui ouvre un menu plein écran.
+- Lien « Mon CV (PDF) » : ouvre le PDF dans le même onglet, sans attribut `download`. Nom accessible = « Mon CV (PDF, xx Ko) ».
+- Liens externes : icône décorative (`alt=""`), et « (site externe) » ajouté au nom accessible (texte `visuellement-cache`), plus « (nouvel onglet) » si `target="_blank"`.
+- Ligne article : le titre est le lien. Survol = titre souligné ; focus = contour rubis 2 px.
+- Focus visible partout : anneau 2 px blanc + 3 px rubis.
+- Hiérarchie des titres : un seul `<h1>` par page, puis `<h2>` par section, `<h3>` dans les cartes.
+
+## Vérifier son travail
+
+- Comparer la page avec la maquette Figma en **1440 px** et en **390 px** (et vérifier aussi 1024 px et 768 px).
+- Pas de défilement horizontal, pas d'erreur dans la console.
+- Tester les menus au clavier (Tab, Entrée, Échap).
+
+## Reste à faire (repéré par `À FAIRE` dans le code)
+
+- Liens des études de cas, des articles UX Republic, du replay YouTube et du profil LinkedIn.
+- Ajouter le PDF du CV (`cv-anaelle-staelen.pdf`) et son poids dans le nom accessible.
+- Pages suivantes : études de cas, page « Articles et talks ».

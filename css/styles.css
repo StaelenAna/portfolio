@@ -1,0 +1,1087 @@
+/* =========================================================
+   STYLES DE LA PAGE D'ACCUEIL
+   ---------------------------------------------------------
+   Méthode « mobile d'abord » :
+   1. on écrit d'abord les styles du MOBILE (maquette 390 px) ;
+   2. puis, dans les blocs « @media (min-width: 1024px) »,
+      ce qui change sur DESKTOP (maquette 1440 px).
+   Les couleurs et styles de texte viennent de tokens.css.
+   ========================================================= */
+
+
+/* ---------- 1. Remise à zéro et réglages de base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* la largeur inclut le padding, comme dans Figma */
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-default);
+  color: var(--color-text-primary);
+  font: var(--style-body-m);
+  font-variation-settings: var(--reglages-dm-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Marges sur les côtés : 20 px en mobile, 80 px en desktop.
+   Sur très grand écran, le contenu reste limité à 1280 px et centré. */
+:root {
+  --marge: 20px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --marge: max(80px, (100% - 1280px) / 2);
+  }
+}
+
+/* Anneau de focus (navigation au clavier) :
+   2 px blanc + 3 px rubis, visible sur fond clair comme sombre. */
+:focus-visible {
+  outline: 3px solid var(--figue-rubis);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--figue-blanc);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* ---------- 2. Lien d'évitement (composant « Lien d'évitement ») ---------- */
+
+.lien-evitement {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--figue-rubis);
+  color: var(--figue-blanc);
+  font: 500 16px/normal var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  /* Caché hors de l'écran tant qu'il n'a pas le focus */
+  transform: translateY(-200%);
+}
+
+.lien-evitement:focus {
+  transform: none;
+}
+
+
+/* ---------- 3. Navigation (composant « Layout/Nav ») ---------- */
+
+.nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px var(--marge);
+  background: var(--figue-aubergine);
+  color: var(--figue-blanc);
+}
+
+.nav__logo {
+  font: var(--style-brand-logo);
+  letter-spacing: var(--style-brand-logo-ls);
+  text-decoration: none;
+}
+
+/* Mobile : on cache les liens et on montre le bouton « Menu » */
+.nav__liens {
+  display: none;
+}
+
+.nav__bouton-menu {
+  /* Zone cliquable agrandie (44 px) sans changer l'apparence */
+  padding: 10px;
+  margin: -10px;
+  font: var(--style-label);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: var(--style-label-ls);
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    padding-block: 28px;
+  }
+
+  .nav__liens {
+    display: block;
+  }
+
+  .nav__liens > ul {
+    position: relative; /* le menu « Projets » se place par rapport à la liste */
+    display: flex;
+    gap: 40px;
+  }
+
+  .nav__bouton-menu {
+    display: none;
+  }
+}
+
+.nav__lien {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 16px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  text-decoration: none;
+}
+
+.nav__lien:hover,
+.nav__bouton-projets[aria-expanded="true"] {
+  text-decoration: underline;
+}
+
+/* Le chevron pointe vers le haut quand le menu est ouvert */
+.nav__bouton-projets[aria-expanded="true"] img {
+  transform: rotate(180deg);
+}
+
+/* Menu déroulant « Projets » (composant « Menu déroulant/Projets ») */
+.menu-projets {
+  position: absolute;
+  top: calc(100% + 18px);
+  right: -8px; /* aligné sur le bord droit de la navigation, comme dans Figma */
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--figue-rose-filet);
+  border-radius: 14px;
+  background: var(--figue-blanc);
+  filter: drop-shadow(0 12px 16px rgb(18 26 54 / 0.12));
+}
+
+.menu-projets[hidden] {
+  display: none;
+}
+
+.menu-projets__lien {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.menu-projets__lien img {
+  flex: none;
+  width: 72px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* Survol / focus : fond rose clair et titre souligné */
+.menu-projets__lien:hover,
+.menu-projets__lien:focus-visible {
+  background: var(--figue-rose-clair);
+}
+
+.menu-projets__lien:hover .menu-projets__titre,
+.menu-projets__lien:focus-visible .menu-projets__titre {
+  text-decoration: underline;
+}
+
+.menu-projets__texte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 500;
+}
+
+.menu-projets__client {
+  font-size: 16px;
+  line-height: normal;
+  color: var(--figue-navy-doux);
+}
+
+.menu-projets__titre {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--figue-navy);
+}
+
+
+/* ---------- 4. Menu mobile (maquette « Menu mobile — ouvert ») ---------- */
+
+.menu-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  background: var(--figue-blanc);
+  color: var(--figue-navy);
+}
+
+.menu-mobile[hidden] {
+  display: none;
+}
+
+/* Si on agrandit la fenêtre en desktop, le menu mobile disparaît */
+@media (min-width: 1024px) {
+  .menu-mobile {
+    display: none;
+  }
+}
+
+.menu-mobile__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px 14px 20px;
+}
+
+.menu-mobile__logo {
+  font: 400 26px/normal var(--font-logo);
+  text-decoration: none;
+}
+
+.menu-mobile__fermer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.menu-mobile__nav {
+  padding: 16px 20px 0;
+}
+
+.menu-mobile__item {
+  border-bottom: 1px solid var(--figue-rose-filet);
+}
+
+.menu-mobile__lien {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-block: 16px;
+  font: 400 32px/normal var(--font-titre);
+  font-variation-settings: var(--reglages-fraunces);
+  text-align: left;
+  text-decoration: none;
+}
+
+/* Chevron vers le haut quand ouvert, vers le bas quand fermé */
+.menu-mobile__bouton-projets[aria-expanded="false"] img {
+  transform: rotate(180deg);
+}
+
+.menu-mobile__sous-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 16px;
+}
+
+.menu-mobile__sous-menu[hidden] {
+  display: none;
+}
+
+.menu-mobile__projet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+  text-decoration: none;
+}
+
+.menu-mobile__projet img {
+  flex: none;
+  width: 64px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.menu-mobile__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 28px 20px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.menu-mobile__contact p {
+  color: var(--figue-navy-doux);
+}
+
+.menu-mobile__contact a {
+  font-size: 17px;
+}
+
+/* Quand le menu mobile est ouvert, la page derrière ne défile plus */
+body.menu-ouvert {
+  overflow: hidden;
+}
+
+
+/* ---------- 5. Hero (section d'accueil) ---------- */
+
+.hero {
+  overflow: hidden; /* coupe le dessin de Paris qui dépasse */
+  background: var(--figue-aubergine);
+  color: var(--figue-blanc);
+}
+
+/* --- Mobile : textes centrés au-dessus, illustration en dessous --- */
+
+.hero__textes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px var(--marge) 8px;
+}
+
+.hero__role {
+  font: 500 16px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--figue-orchidee);
+}
+
+.hero__experience {
+  font: var(--style-body-m);
+  font-variation-settings: var(--reglages-dm-sans);
+  line-height: 1.5;
+  color: var(--figue-orchidee);
+}
+
+.hero__titre {
+  width: 100%;
+  font: 400 40px/0.94 var(--font-titre);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: -0.015em;
+}
+
+/* Illustration : un cadre de 390 × 335 px (la taille de la maquette),
+   centré dans la largeur de l'écran */
+.hero__illustration {
+  height: 335px;
+  overflow: hidden; /* coupe ce qui dépasse du cadre, comme dans Figma */
+}
+
+.hero__illustration-cadre {
+  position: relative;
+  width: 390px;
+  height: 100%;
+  margin-inline: auto;
+}
+
+/* Chaque élément est placé au pixel près, comme dans Figma */
+.hero__paris {
+  position: absolute;
+  top: -23.9px;
+  left: -219.6px;
+  width: 940.9px;
+  height: 347px;
+  transform: scaleX(-1); /* le dessin est retourné dans Figma */
+}
+
+.hero__paris img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero__photo {
+  position: absolute;
+  top: 68px;
+  left: 103.3px;
+  width: 221.2px;
+  height: 273.6px;
+  /* Contour blanc « autocollant » autour de la silhouette (voir le filtre SVG dans index.html) */
+  filter: url(#contour-blanc);
+}
+
+.hero__photo-cadre {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 5.8px;
+}
+
+.hero__photo-cadre img {
+  position: absolute;
+  top: 12.68%;
+  left: 1.75%;
+  width: 100%;
+  height: 85.17%;
+  max-width: none;
+}
+
+.hero__fleche {
+  position: absolute;
+  top: 50px;
+  left: 185px;
+  width: 37.4px;
+  height: 45.1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__fleche img {
+  flex: none;
+  width: 39.5px;
+  height: 24.5px;
+  max-width: none;
+  transform: rotate(-65.48deg);
+}
+
+.hero__salut {
+  position: absolute;
+  top: 24.5px;
+  left: 203.7px;
+  width: 170px;
+  height: 32.8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: italic 400 16px/1.5 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--figue-orchidee);
+  white-space: nowrap;
+}
+
+.hero__salut span {
+  transform: rotate(3deg);
+}
+
+/* --- Desktop : composition libre, tout est positionné ---
+   La composition fait 1280 px de large dans Figma. Pour qu'elle
+   s'adapte aux écrans plus petits, les tailles sont en « cqw » :
+   1cqw = 1 % de la largeur de la composition (12,8 px à 1280 px). */
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 96px var(--marge) 0;
+  }
+
+  .hero__composition {
+    position: relative;
+    container-type: inline-size;
+    /* Partie visible de la composition : 1280 × 599 px */
+    aspect-ratio: 1280 / 599;
+  }
+
+  /* Les conteneurs mobiles ne servent plus : leurs enfants se placent
+     directement par rapport à la composition */
+  .hero__textes,
+  .hero__illustration,
+  .hero__illustration-cadre {
+    display: contents;
+  }
+
+  .hero__role {
+    position: absolute;
+    top: 0;
+    left: 43.75cqw;
+    font-size: max(14px, 1.25cqw);
+    white-space: nowrap;
+  }
+
+  .hero__experience {
+    position: absolute;
+    top: 1.64cqw;
+    left: 44.06cqw;
+    font: var(--style-body-l); /* Body/L */
+    font-variation-settings: var(--reglages-dm-sans);
+    font-size: max(16px, 1.5625cqw);
+    white-space: nowrap;
+  }
+
+  .hero__titre {
+    font-size: 6.094cqw; /* 78 px à 1280 px */
+  }
+
+  .hero__titre-1,
+  .hero__titre-2 {
+    position: absolute;
+    display: block;
+  }
+
+  .hero__titre-1 {
+    top: 12.97cqw;
+    left: -1.48cqw;
+    width: 33.13cqw;
+    text-align: right;
+  }
+
+  .hero__titre-2 {
+    top: 12.34cqw;
+    left: 69.77cqw;
+    width: 34cqw; /* un peu de marge pour éviter un retour à la ligne */
+  }
+
+  .hero__paris {
+    top: 1.48cqw;
+    left: -6.04cqw;
+    width: 126.29cqw;
+    height: 46.57cqw;
+  }
+
+  .hero__photo {
+    top: 10.86cqw;
+    left: 37.97cqw;
+    width: 29.69cqw;
+    height: 36.72cqw;
+  }
+
+  .hero__photo-cadre {
+    border-radius: 0.78cqw;
+  }
+
+  .hero__fleche {
+    top: 9.16cqw;
+    left: 62.59cqw;
+    width: 5.3cqw;
+    height: 3.29cqw;
+  }
+
+  .hero__fleche img {
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .hero__salut {
+    top: 7.97cqw;
+    left: 68.63cqw;
+    width: 16.58cqw;
+    height: 3.2cqw;
+    font-size: max(14px, 1.5625cqw);
+  }
+}
+
+
+/* ---------- 6. Titres de section ---------- */
+
+/* Mobile : 30 px (taille propre à la maquette mobile) */
+.titre-section {
+  font: 400 30px/1.1 var(--font-titre);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: -0.01em;
+}
+
+/* Desktop : Heading/M */
+@media (min-width: 1024px) {
+  .titre-section {
+    font: var(--style-heading-m);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-heading-m-ls);
+  }
+}
+
+
+/* ---------- 7. Projets sélectionnés ---------- */
+
+.projets {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 56px var(--marge) 40px;
+}
+
+.projets__grille {
+  display: grid;
+  gap: 32px;
+}
+
+/* Carte projet (composant « Card/Project ») : toute la carte est un lien */
+.carte-projet {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-decoration: none;
+}
+
+.carte-projet__visuel {
+  width: 100%;
+  height: 240px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+/* Mobile : Heading/XS */
+.carte-projet__titre {
+  font: var(--style-heading-xs);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-xs-ls);
+  color: var(--color-text-primary);
+}
+
+.carte-projet:hover .carte-projet__titre {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.carte-projet__tags {
+  font: var(--style-label);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: var(--style-label-ls);
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .projets {
+    gap: 56px;
+    padding-block: 120px 140px;
+  }
+
+  .projets__grille {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    row-gap: 72px;
+  }
+
+  .carte-projet__visuel {
+    height: auto;
+    aspect-ratio: 620 / 420;
+  }
+
+  /* Desktop : Heading/S */
+  .carte-projet__titre {
+    font: var(--style-heading-s);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-heading-s-ls);
+  }
+}
+
+
+/* ---------- 8. Articles & webinaires ---------- */
+
+.articles {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding: 0 var(--marge) 70px;
+}
+
+.articles__entete {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.articles__tous {
+  align-self: flex-start;
+  padding-block: 12px;
+  font: 500 18px/normal var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--figue-rubis);
+}
+
+.articles__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .articles {
+    gap: 56px;
+    padding-bottom: 140px;
+  }
+
+  .articles__entete {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .articles__tous {
+    flex: none;
+  }
+
+  .articles__contenu {
+    flex-direction: row;
+    gap: 64px;
+  }
+}
+
+/* Petites infos au-dessus des titres : étiquette + texte */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meta__texte {
+  font: 500 16px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--color-text-secondary);
+}
+
+/* Étiquette « Article » / « Webinaire » (forme de pilule) */
+.etiquette {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--figue-rose-clair);
+  color: var(--figue-rubis);
+  font: 500 14px/normal var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+}
+
+.etiquette--orchidee {
+  background: var(--figue-orchidee);
+  color: var(--figue-aubergine);
+}
+
+/* Lien externe : texte souligné + petite icône */
+.lien-externe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--style-label);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: var(--style-label-ls);
+  color: var(--figue-rubis);
+  text-decoration: underline;
+}
+
+.lien-externe--blanc {
+  color: var(--color-text-on-inverse);
+}
+
+/* Carte webinaire (composant « Card/Webinar ») */
+.carte-webinaire {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--figue-aubergine);
+  color: var(--color-text-on-brand);
+}
+
+.carte-webinaire__vignette {
+  position: relative;
+  height: 266px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--figue-blanc);
+  border-radius: 10px;
+}
+
+.carte-webinaire__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carte-webinaire__play {
+  position: relative;
+}
+
+.carte-webinaire__corps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.carte-webinaire .meta__texte {
+  color: var(--color-text-on-brand);
+}
+
+.carte-webinaire h3 {
+  font: var(--style-heading-s);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-s-ls);
+}
+
+.carte-webinaire p {
+  font: var(--style-body-m);
+  font-variation-settings: var(--reglages-dm-sans);
+}
+
+@media (min-width: 1024px) {
+  .carte-webinaire {
+    flex: none;
+    width: 520px;
+  }
+}
+
+/* Liste d'articles (composant « Row/Article ») */
+.liste-articles {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .liste-articles {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+
+.ligne-article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: 28px;
+  border-top: 1px solid var(--figue-rose-clair);
+}
+
+.ligne-article h3 {
+  font: var(--style-heading-s);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-s-ls);
+}
+
+/* Le titre est le lien. Son « ::after » couvre toute la ligne
+   pour que la ligne entière soit cliquable. */
+.ligne-article__lien {
+  text-decoration: none;
+}
+
+.ligne-article__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ligne-article__lien:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Focus clavier : contour rubis 2 px */
+.ligne-article__lien:focus-visible {
+  outline: 2px solid var(--figue-rubis);
+  box-shadow: none;
+}
+
+.ligne-article__pied {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0 4px;
+}
+
+.ligne-article__pied .meta__texte {
+  line-height: normal;
+}
+
+
+/* ---------- 9. Approche (« Ma façon de travailler ») ---------- */
+
+.approche {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  padding: 60px var(--marge);
+  background: var(--color-bg-surface);
+}
+
+.approche__surtitre {
+  font: var(--style-label);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: var(--style-label-ls);
+  color: var(--color-text-brand);
+}
+
+.approche__etapes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.approche__etape {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Numéros « 01, 02, 03 » : seulement en mobile */
+.approche__numero {
+  font: 400 24px/1.15 var(--font-titre);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: -0.005em;
+  color: var(--color-text-brand);
+}
+
+.approche__titre {
+  font: 400 30px/1.1 var(--font-titre);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: -0.01em;
+}
+
+.approche__etape p {
+  font: var(--style-body-m);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .approche {
+    gap: 64px;
+    padding-block: 120px;
+  }
+
+  .approche__etapes {
+    flex-direction: row;
+    gap: 40px;
+  }
+
+  .approche__etape {
+    flex: 1;
+  }
+
+  .approche__numero {
+    display: none;
+  }
+
+  /* Desktop : Heading/M */
+  .approche__titre {
+    font: var(--style-heading-m);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-heading-m-ls);
+  }
+}
+
+
+/* ---------- 10. Pied de page (composant « Layout/Footer ») ---------- */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 64px var(--marge) 32px;
+  background: var(--figue-aubergine);
+  color: var(--color-text-on-inverse);
+}
+
+.footer__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.footer__dispo,
+.footer__bas {
+  font: 500 16px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: 0.04em;
+}
+
+/* Mobile : Display/M */
+.footer__titre {
+  font: var(--style-display-m);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-display-m-ls);
+}
+
+/* Mobile : Heading/XS */
+.footer__email {
+  font: var(--style-heading-xs);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-xs-ls);
+}
+
+.footer__liens {
+  display: flex;
+  gap: 32px;
+}
+
+.footer__liens a {
+  text-decoration: none;
+}
+
+.footer__liens a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    gap: 80px;
+    padding-block: 96px 48px;
+  }
+
+  .footer__cta {
+    gap: 32px;
+  }
+
+  /* Desktop : Display/L */
+  .footer__titre {
+    font: var(--style-display-l);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-display-l-ls);
+  }
+
+  /* Desktop : Heading/S */
+  .footer__email {
+    font: var(--style-heading-s);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-heading-s-ls);
+  }
+
+  .footer__bas {
+    display: flex;
+    justify-content: space-between;
+  }
+}
