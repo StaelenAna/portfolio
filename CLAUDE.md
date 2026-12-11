@@ -87,7 +87,7 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 
 ## Adresse du site et partage
 
-- Le site est en ligne sur https://portfolio-0ac3.netlify.app (Netlify, branche `main`).
+- Le site est en ligne sur https://anaelle-staelen-portfolio.netlify.app (Netlify, branche `main`).
 - Chaque page a dans son `<head>` : favicon, adresse officielle (`canonical`) et balises d'aperçu de partage (`og:…`). Les adresses y sont complètes : **si l'adresse du site change, la remplacer dans toutes les pages.**
 - Une nouvelle page doit recevoir ces mêmes balises et sa propre image dans `images/partage/`.
 

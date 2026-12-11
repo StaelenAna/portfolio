@@ -8,7 +8,7 @@ Ouvre le fichier `index.html` dans ton navigateur (double-clic dessus).
 
 ## Mise en ligne (Netlify)
 
-Adresse : https://portfolio-0ac3.netlify.app
+Adresse : https://anaelle-staelen-portfolio.netlify.app
 
 Pas de commande de build. Dossier publié : la racine du dépôt (`.`). Ces réglages sont dans `netlify.toml`.
 
