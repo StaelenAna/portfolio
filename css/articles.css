@@ -1,0 +1,346 @@
+/* =========================================================
+   PAGE « ARTICLES ET TALKS »
+   ---------------------------------------------------------
+   Méthode « mobile d'abord » : styles du mobile (390 px),
+   puis ce qui change en desktop dans @media (min-width: 1024px).
+   Couleurs et styles de texte : tokens.css uniquement.
+   ========================================================= */
+
+
+/* ---------- 1. Lien « Articles » de la navigation : page en cours ---------- */
+
+.nav__lien[aria-current="page"],
+.menu-mobile__lien[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* ---------- 2. En-tête (fond aubergine) ---------- */
+
+.entete-articles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px var(--marge) 40px;
+  background: var(--figue-aubergine);
+  color: var(--color-text-on-brand);
+}
+
+.entete-articles__titre {
+  /* Mobile : Display/M (Fraunces 40), interligne « normal » comme dans la maquette */
+  font: var(--style-display-m);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-display-m-ls);
+  line-height: normal;
+}
+
+.entete-articles__intro {
+  max-width: 640px;
+  /* Taille sans style Figma nommé : DM Sans Medium 17 / 150 % en mobile */
+  font: 500 17px/1.5 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--figue-orchidee);
+}
+
+@media (min-width: 1024px) {
+  .entete-articles {
+    gap: 20px;
+    padding-top: 64px;
+    padding-bottom: 80px;
+  }
+
+  .entete-articles__titre {
+    /* Taille sans style Figma nommé : Fraunces 72, interligne « normal » */
+    font: 400 72px/normal var(--font-titre);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-display-l-ls);
+  }
+
+  .entete-articles__intro {
+    /* Taille sans style Figma nommé : DM Sans Medium 20 / 150 % */
+    font: 500 20px/1.5 var(--font-texte);
+    font-variation-settings: var(--reglages-dm-sans);
+  }
+}
+
+
+/* ---------- 3. Zone de contenu (filtres + webinaire + grille) ---------- */
+
+.contenus {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px var(--marge) 80px;
+}
+
+@media (min-width: 1024px) {
+  .contenus {
+    gap: 40px;
+    padding-top: 56px;
+    padding-bottom: 120px;
+  }
+}
+
+/* Les éléments masqués par un filtre (attribut « hidden ») disparaissent,
+   même s'ils ont un « display: flex » ailleurs. */
+.contenus [hidden] {
+  display: none !important;
+}
+
+
+/* ---------- 4. Filtres par thème ---------- */
+
+/* Même écart que la zone de contenu : 24 px en mobile, 40 px en desktop */
+.filtres {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.filtres__liste {
+  display: flex;
+  flex-wrap: wrap; /* les boutons passent à la ligne s'il manque de place */
+  gap: 8px;
+}
+
+.filtre {
+  min-height: 44px; /* zone cliquable confortable */
+  padding: 0 18px;
+  border: 1.5px solid var(--figue-rose-filet);
+  border-radius: 999px;
+  background: var(--figue-blanc);
+  color: var(--figue-navy);
+  /* Taille sans style Figma nommé : DM Sans Medium 15 */
+  font: 500 15px/1.2 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+}
+
+.filtre:hover {
+  border-color: var(--figue-aubergine);
+}
+
+/* Filtre choisi : fond aubergine, texte blanc */
+.filtre[aria-pressed="true"] {
+  border-color: var(--figue-aubergine);
+  background: var(--figue-aubergine);
+  color: var(--color-text-on-brand);
+}
+
+.filtres__compte {
+  font: 500 15px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .filtres {
+    gap: 40px;
+  }
+
+  .filtres__liste {
+    gap: 10px;
+  }
+}
+
+
+/* ---------- 5. À la une : le webinaire ---------- */
+
+.a-la-une {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 16px 24px;
+  border-radius: 16px;
+  background: var(--figue-aubergine);
+  color: var(--color-text-on-brand);
+}
+
+.a-la-une__vignette {
+  position: relative;
+  aspect-ratio: 16 / 9; /* 318 × 179 en mobile, 600 × 338 en desktop */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--figue-blanc);
+  border-radius: 10px;
+}
+
+.a-la-une__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a-la-une__play {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.a-la-une__corps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.a-la-une .meta__texte {
+  color: var(--figue-orchidee);
+}
+
+.a-la-une__titre {
+  /* Mobile : Heading/XS (Fraunces 24) */
+  font: var(--style-heading-xs);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-xs-ls);
+  line-height: 1.15;
+}
+
+.a-la-une__description {
+  /* Taille sans style Figma nommé : DM Sans Medium 16 / 150 % en mobile */
+  font: 500 16px/1.5 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+}
+
+.a-la-une__lien {
+  margin-top: 4px;
+}
+
+.a-la-une__lien:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 1024px) {
+  .a-la-une {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    padding: 24px 48px 24px 24px;
+  }
+
+  .a-la-une__vignette {
+    flex: 0 1 600px; /* 600 px, mais rétrécit sur les écrans moins larges */
+    min-width: 0;
+  }
+
+  .a-la-une__corps {
+    flex: 1 0 300px; /* le texte garde au moins 300 px */
+  }
+
+  .a-la-une__play {
+    width: 64px;
+    height: 64px;
+  }
+
+  .a-la-une__titre {
+    /* Taille sans style Figma nommé : Fraunces 34 / 115 % */
+    font: 400 34px/1.15 var(--font-titre);
+    font-variation-settings: var(--reglages-fraunces);
+    letter-spacing: var(--style-heading-s-ls);
+  }
+
+  .a-la-une__description,
+  .a-la-une__lien {
+    font-size: 17px; /* DM Sans Medium 17 dans la maquette */
+  }
+}
+
+
+/* ---------- 6. Grille des articles (composant « Card/Article ») ---------- */
+
+.grille-articles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 1 colonne en mobile */
+  gap: 20px;
+}
+
+.carte-article {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 20px;
+  border: 1px solid var(--figue-rose-filet);
+  border-radius: 14px;
+  background: var(--figue-blanc);
+}
+
+.carte-article__visuel {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5; /* proportion de la maquette : 384 × 240 en desktop */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.carte-article__corps {
+  flex: 1; /* prend la hauteur restante : le lien reste en bas de la carte */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 8px 0;
+}
+
+/* Date à gauche, thème à droite */
+.carte-article__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.carte-article__date,
+.carte-article__duree {
+  font: 500 16px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--color-text-secondary);
+}
+
+.carte-article__theme {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--figue-rose-clair);
+  color: var(--figue-rubis);
+  /* Taille sans style Figma nommé : DM Sans Medium 13 */
+  font: 500 13px/normal var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+}
+
+.carte-article__titre {
+  /* Taille sans style Figma nommé : Fraunces 22 / 125 % */
+  font: 400 22px/1.25 var(--font-titre);
+  font-variation-settings: var(--reglages-fraunces);
+  color: var(--color-text-primary);
+}
+
+.carte-article__description {
+  font: 500 15px/1.5 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--color-text-secondary);
+}
+
+.carte-article__pied {
+  margin-top: auto; /* pousse le lien en bas de la carte */
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+@media (min-width: 768px) {
+  .grille-articles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grille-articles {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 colonnes de 410 px */
+    grid-auto-rows: 1fr; /* toutes les cartes ont la même hauteur, comme dans la maquette */
+  }
+}

@@ -11,7 +11,8 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
   - **01 — Accueil** (`index.html`) ;
   - **02 — Étude de cas CEA** (`etude-de-cas-cea.html`) ;
   - **03 — Étude de cas Biocoop** (`etude-de-cas-biocoop.html`) ;
-  - **04 — Étude de cas Veolia Franciliane** (`etude-de-cas-veolia.html`).
+  - **04 — Étude de cas Veolia Franciliane** (`etude-de-cas-veolia.html`) ;
+  - **05 — Articles et talks** (`articles-et-talks.html`).
 
 ## La personne avec qui tu travailles
 
@@ -28,12 +29,15 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
   - `etude-de-cas-cea.html` : l'étude de cas CEA (modèle pour les autres études de cas)
   - `etude-de-cas-biocoop.html` : l'étude de cas Biocoop
   - `etude-de-cas-veolia.html` : l'étude de cas Veolia Franciliane
+  - `articles-et-talks.html` : la page « Articles et talks » (filtres par thème, webinaire, grille d'articles)
   - `css/tokens.css` : couleurs et styles de texte de Figma (la source de vérité)
   - `css/styles.css` : la mise en page commune et l'accueil, section par section
   - `css/etude-de-cas.css` : les styles des études de cas (nav claire, sommaire, carrousels…)
+  - `css/articles.css` : les styles de la page « Articles et talks »
   - `js/menu.js` : ouverture et fermeture des menus (toutes les pages)
   - `js/etude-de-cas.js` : sommaire (repliable en mobile, partie en cours) et carrousels d'écrans
-  - `images/` : images et icônes exportées de Figma (`images/cea/`, `images/biocoop/` et `images/veolia/` pour les études de cas)
+  - `js/articles.js` : filtres par thème de la page « Articles et talks »
+  - `images/` : images et icônes exportées de Figma (`images/cea/`, `images/biocoop/` et `images/veolia/` pour les études de cas, `images/articles/` pour les visuels des articles)
 - Noms des classes CSS en français, au format `bloc__element--variante` (ex. `carte-projet__titre`).
 
 ## Règles de design (issues du fichier Figma)
@@ -68,7 +72,8 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Mobile : bouton « Menu » qui ouvre un menu plein écran.
 - Lien « Mon CV (PDF) » : ouvre le PDF dans le même onglet, sans attribut `download`. Nom accessible = « Mon CV (PDF, xx Ko) ».
 - Liens externes (articles, YouTube…) : ils s'ouvrent dans un nouvel onglet (`target="_blank" rel="noopener"`). Icône décorative (`alt=""`), et « (site externe, nouvel onglet) » ajouté au nom accessible (texte `visuellement-cache`).
-- Ligne article : **seul le lien « Lire sur UX Republic » est cliquable** (choix d'Anaëlle, différent du composant Figma où le titre était le lien). Le titre de l'article est ajouté au nom accessible en texte `visuellement-cache`, pour que chaque lien ait un nom unique. Survol = soulignement plus épais ; focus = contour rubis 2 px.
+- Filtres de la page « Articles et talks » : de vrais `<button>` avec `aria-pressed` (« true » sur le filtre choisi) ; le nombre de contenus est annoncé en `aria-live="polite"`. Le lien « Articles » de la page en cours porte `aria-current="page"`.
+- Ligne article et carte article : **seul le lien « Lire sur UX Republic » est cliquable** (choix d'Anaëlle, différent du composant Figma où le titre était le lien). Le titre de l'article est ajouté au nom accessible en texte `visuellement-cache`, pour que chaque lien ait un nom unique. Survol = soulignement plus épais ; focus = contour rubis 2 px.
 - Focus visible partout : anneau 2 px blanc + 3 px rubis.
 - Études de cas :
   - Sommaire : `<nav aria-labelledby>` avec un titre `<h2>`. En desktop, colonne collante ; en mobile, bouton « Sommaire de l'étude » (`aria-expanded`) qui ouvre la liste (Échap et clic extérieur ferment). Le lien de la partie en cours porte `aria-current="true"`.
@@ -87,4 +92,3 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Lien du profil LinkedIn.
 - Page Veolia : photos du bloc « En atelier avec les équipes Franciliane » et partie « Le socle GED » (absentes de la maquette pour l'instant).
 - Ajouter le PDF du CV (`cv-anaelle-staelen.pdf`) et son poids dans le nom accessible.
-- Page suivante : « Articles et talks ».

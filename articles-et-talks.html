@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles et talks, Anaëlle Staelen</title>
+  <meta name="description" content="Articles et talks d'Anaëlle Staelen, product designer : recherche utilisateur, contenu, métier de designer et design responsable.">
+
+  <!-- Polices de la maquette Figma (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Instrument+Serif&display=swap">
+
+  <!-- 1. Les couleurs et styles de texte de Figma, 2. la mise en page -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/articles.css">
+
+  <!-- Le menu (ouvrir / fermer). « defer » = chargé après le HTML -->
+  <script src="js/menu.js" defer></script>
+  <script src="js/articles.js" defer></script>
+</head>
+<body>
+
+  <!-- Lien d'évitement : invisible, il apparaît au 1er appui sur Tab -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- =====================================================
+       NAVIGATION (composant Figma « Layout/Nav »)
+       ===================================================== -->
+  <header class="nav">
+    <a class="nav__logo" href="index.html">Anaëlle Staelen</a>
+
+    <!-- Version desktop : liens visibles -->
+    <nav class="nav__liens" aria-label="Navigation principale">
+      <ul>
+        <li class="nav__projets">
+          <button class="nav__lien nav__bouton-projets" type="button" aria-expanded="false" aria-controls="menu-projets">
+            Projets
+            <img src="images/chevron.svg" alt="" width="12" height="12">
+          </button>
+
+          <!-- Menu déroulant « Projets » (composant Figma « Menu déroulant/Projets ») -->
+          <ul class="menu-projets" id="menu-projets" hidden>
+            <li>
+              <a class="menu-projets__lien" href="etude-de-cas-cea.html">
+                <img src="images/projet-cea.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">CEA, Bureau numérique</span>
+                  <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-projets__lien" href="etude-de-cas-biocoop.html">
+                <img src="images/projet-biocoop.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Biocoop, avec UX Republic</span>
+                  <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-projets__lien" href="etude-de-cas-veolia.html">
+                <img src="images/projet-veolia.png" alt="" width="72" height="50">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Veolia Franciliane</span>
+                  <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <!-- aria-current="page" : indique « tu es ici » aux lecteurs d'écran -->
+        <li><a class="nav__lien" href="articles-et-talks.html" aria-current="page">Articles</a></li>
+        <!-- À FAIRE : déposer le PDF du CV dans le dossier et indiquer son poids (ex. « PDF, 240 Ko ») -->
+        <li><a class="nav__lien" href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </nav>
+
+    <!-- Version mobile : un bouton « Menu » -->
+    <button class="nav__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">Menu</button>
+  </header>
+
+  <!-- =====================================================
+       MENU MOBILE (maquette Figma « Menu mobile — ouvert »)
+       ===================================================== -->
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <div class="menu-mobile__barre">
+      <a class="menu-mobile__logo" href="index.html">Anaëlle Staelen</a>
+      <button class="menu-mobile__fermer" type="button">
+        Fermer
+        <img src="images/fermer.svg" alt="" width="18" height="18">
+      </button>
+    </div>
+
+    <nav class="menu-mobile__nav" aria-label="Navigation principale">
+      <ul>
+        <li class="menu-mobile__item">
+          <button class="menu-mobile__lien menu-mobile__bouton-projets" type="button" aria-expanded="true" aria-controls="sous-menu-projets">
+            Projets
+            <img src="images/chevron-menu-mobile.svg" alt="" width="22" height="22">
+          </button>
+          <ul class="menu-mobile__sous-menu" id="sous-menu-projets">
+            <li>
+              <a class="menu-mobile__projet" href="etude-de-cas-cea.html">
+                <img src="images/projet-cea.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">CEA, Bureau numérique</span>
+                  <span class="menu-projets__titre">Simplifier la gestion documentaire pour 20 000 collaborateurs</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-mobile__projet" href="etude-de-cas-biocoop.html">
+                <img src="images/projet-biocoop.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Biocoop, avec UX Republic</span>
+                  <span class="menu-projets__titre">Faire du site Biocoop la vitrine d’une coopérative engagée</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="menu-mobile__projet" href="etude-de-cas-veolia.html">
+                <img src="images/projet-veolia.png" alt="" width="64" height="44">
+                <span class="menu-projets__texte">
+                  <span class="menu-projets__client">Veolia Franciliane</span>
+                  <span class="menu-projets__titre">Ouvrir les données de l’eau à chaque partenaire</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="articles-et-talks.html" aria-current="page">Articles</a></li>
+        <li class="menu-mobile__item"><a class="menu-mobile__lien" href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu-mobile__contact">
+      <p>Me contacter</p>
+      <a href="mailto:anaellestaelen@gmail.com">anaellestaelen@gmail.com</a>
+      <!-- À FAIRE : mettre l'adresse de ton profil LinkedIn -->
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- =====================================================
+         EN-TÊTE DE LA PAGE (fond aubergine)
+         ===================================================== -->
+    <section class="entete-articles" aria-labelledby="titre-page">
+      <h1 class="entete-articles__titre" id="titre-page">Articles et talks</h1>
+      <p class="entete-articles__intro">Je partage ce que j’apprends sur le terrain : recherche utilisateur, contenu, métier de designer et design responsable.</p>
+    </section>
+
+    <div class="contenus">
+
+      <!-- =====================================================
+           FILTRES PAR THÈME
+           Ce sont de vrais boutons : aria-pressed="true" sur le filtre choisi.
+           Le nombre de résultats est annoncé aux lecteurs d'écran (aria-live).
+           ===================================================== -->
+      <div class="filtres">
+        <ul class="filtres__liste" aria-label="Filtrer par thème">
+          <li><button class="filtre" type="button" data-filtre="tout" aria-pressed="true">Tout (14)</button></li>
+          <li><button class="filtre" type="button" data-filtre="recherche" aria-pressed="false">Recherche et méthodes (3)</button></li>
+          <li><button class="filtre" type="button" data-filtre="contenu" aria-pressed="false">Contenu et parcours (2)</button></li>
+          <li><button class="filtre" type="button" data-filtre="metier" aria-pressed="false">Métier et produit (3)</button></li>
+          <li><button class="filtre" type="button" data-filtre="tendances" aria-pressed="false">Tendances (3)</button></li>
+          <li><button class="filtre" type="button" data-filtre="responsable" aria-pressed="false">Design responsable (3)</button></li>
+        </ul>
+        <p class="filtres__compte" aria-live="polite"><span id="nombre-contenus">14</span> contenus</p>
+      </div>
+
+      <!-- =====================================================
+           À LA UNE : LE WEBINAIRE (thème « Design responsable »)
+           ===================================================== -->
+      <article class="a-la-une" data-theme="responsable" aria-labelledby="titre-webinaire">
+        <div class="a-la-une__vignette">
+          <img class="a-la-une__image" src="images/webinaire-vignette.png" alt="">
+          <img class="a-la-une__play" src="images/play.svg" alt="" width="64" height="64">
+        </div>
+        <div class="a-la-une__corps">
+          <div class="meta">
+            <span class="etiquette etiquette--orchidee">Webinaire</span>
+            <span class="meta__texte">45 min, UX Republic</span>
+          </div>
+          <h2 class="a-la-une__titre" id="titre-webinaire">Économie de l’attention : repenser la performance à travers le design éthique</h2>
+          <p class="a-la-une__description">Chaque jour, notre attention est le bien le plus précieux que les écrans se disputent. Mais si le design peut la capter, il peut et doit surtout la protéger et la respecter.</p>
+          <a class="lien-externe lien-externe--blanc a-la-une__lien" href="https://www.youtube.com/watch?v=HYG6nJ1qzlc" target="_blank" rel="noopener">
+            Voir le replay sur YouTube<span class="visuellement-cache"> : Économie de l’attention (site externe, nouvel onglet)</span>
+            <img src="images/lien-externe-blanc.svg" alt="" width="14" height="14">
+          </a>
+        </div>
+      </article>
+
+      <!-- =====================================================
+           GRILLE DES ARTICLES (composant Figma « Card/Article »)
+           Seul le lien « Lire sur UX Republic » est cliquable (comme sur l'accueil).
+           data-theme = le thème, utilisé par les filtres (js/articles.js).
+           ===================================================== -->
+      <h2 class="visuellement-cache">Articles</h2>
+      <ul class="grille-articles">
+        <li class="carte-article" data-theme="metier">
+          <img class="carte-article__visuel" src="images/articles/calendrier-avent.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-12-17">17 déc. 2025</time>
+              <span class="carte-article__theme">Métier et produit</span>
+            </div>
+            <h3 class="carte-article__titre">[Calendrier de l’Avent 2025] Préparer le delivery : le guide pour documenter, tester et aligner l’équipe</h3>
+            <p class="carte-article__description">Comment designers, product managers et développeurs documentent, testent et s’alignent avant et pendant le développement.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/calendrier-de-lavent-2025-preparer-le-delivery-le-guide-pour-documenter-tester-et-aligner-lequipe/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : [Calendrier de l’Avent 2025] Préparer le delivery : le guide pour documenter, tester et aligner l’équipe (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">3 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="metier">
+          <img class="carte-article__visuel" src="images/articles/startups-ia.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-10-28">28 oct. 2025</time>
+              <span class="carte-article__theme">Métier et produit</span>
+            </div>
+            <h3 class="carte-article__titre">Startups et IA : attention à la bulle !</h3>
+            <p class="carte-article__description">La ruée vers l’IA rappelle la bulle internet : seule une vraie utilité pour les utilisateurs fera la différence.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/startups-et-ia-attention-a-la-bulle/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : Startups et IA : attention à la bulle ! (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">2 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="recherche">
+          <img class="carte-article__visuel" src="images/articles/wizard-of-oz.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-08-22">22 août 2025</time>
+              <span class="carte-article__theme">Recherche et méthodes</span>
+            </div>
+            <h3 class="carte-article__titre">La méthode de test Wizard of Oz pour simuler des services complexes</h3>
+            <p class="carte-article__description">Simuler un service complexe, chatbot ou IA, avec un humain en coulisses pour le tester avant de le construire.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/methode-wizard-of-oz-le-guide-pour-vos-tests-utilisateur/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : La méthode de test Wizard of Oz pour simuler des services complexes (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">6 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="contenu">
+          <img class="carte-article__visuel" src="images/articles/contenu-editorial.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-06-12">12 juin 2025</time>
+              <span class="carte-article__theme">Contenu et parcours</span>
+            </div>
+            <h3 class="carte-article__titre">Les bonnes pratiques pour créer du contenu éditorial sur le web</h3>
+            <p class="carte-article__description">Structurer et mettre en forme ses contenus pour qu’ils restent lisibles et accessibles, sur mobile comme sur desktop.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/les-bonnes-pratiques-pour-creer-du-contenu-editorial-sur-le-web/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : Les bonnes pratiques pour créer du contenu éditorial sur le web (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">5 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="recherche">
+          <img class="carte-article__visuel" src="images/articles/personas.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-06-12">12 juin 2025</time>
+              <span class="carte-article__theme">Recherche et méthodes</span>
+            </div>
+            <h3 class="carte-article__titre">Les personas sont-ils toujours d’actualité en 2025 ?</h3>
+            <p class="carte-article__description">Des personas encore utiles, à condition de les ancrer dans l’usage réel et de les valider en continu.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/les-personas-sont-ils-toujours-dactualite-en-2025/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : Les personas sont-ils toujours d’actualité en 2025 ? (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">4 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="metier">
+          <img class="carte-article__visuel" src="images/articles/founding-designer.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-05-02">2 mai 2025</time>
+              <span class="carte-article__theme">Métier et produit</span>
+            </div>
+            <h3 class="carte-article__titre">Founding designer : quel est son rôle et pourquoi est-il essentiel pour les startups ?</h3>
+            <p class="carte-article__description">Premier designer d’une startup, entre design, produit et stratégie : un rôle clé dès les premiers mois.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/founding-designer-quel-est-son-role-et-pourquoi-est-il-essentiel-pour-les-startups/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : Founding designer : quel est son rôle et pourquoi est-il essentiel pour les startups ? (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">4 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="responsable">
+          <img class="carte-article__visuel" src="images/articles/prompts-ia.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-05-02">2 mai 2025</time>
+              <span class="carte-article__theme">Design responsable</span>
+            </div>
+            <h3 class="carte-article__titre">Comment créer des prompts efficaces tout en réduisant l’empreinte carbone de l’IA ?</h3>
+            <p class="carte-article__description">Des prompts plus clairs pour de meilleures réponses, et un impact environnemental réduit.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/comment-creer-des-prompts-efficaces-tout-en-reduisant-lempreinte-carbone-de-lia/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : Comment créer des prompts efficaces tout en réduisant l’empreinte carbone de l’IA ? (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">4 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="tendances">
+          <img class="carte-article__visuel" src="images/articles/voix-gestes.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-02-25">25 févr. 2025</time>
+              <span class="carte-article__theme">Tendances</span>
+            </div>
+            <h3 class="carte-article__titre">La voix et les gestes : l’avenir de l’expérience utilisateur ?</h3>
+            <p class="carte-article__description">Interfaces vocales et gestuelles : promesses et limites, à travers des exemples comme Rabbit AI.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/la-voix-et-les-gestes-lavenir-de-lexperience-utilisateur/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : La voix et les gestes : l’avenir de l’expérience utilisateur ? (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">4 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="tendances">
+          <img class="carte-article__visuel" src="images/articles/craft.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-01-27">27 janv. 2025</time>
+              <span class="carte-article__theme">Tendances</span>
+            </div>
+            <h3 class="carte-article__titre">Le craft en design web : du fonctionnel au plaisir</h3>
+            <p class="carte-article__description">Au-delà de l’utilisable : le soin du détail qui rend une interface mémorable.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/le-craft-en-design-web-du-fonctionnel-au-plaisir/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : Le craft en design web : du fonctionnel au plaisir (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">4 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="contenu">
+          <img class="carte-article__visuel" src="images/articles/cross-canal.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-01-20">20 janv. 2025</time>
+              <span class="carte-article__theme">Contenu et parcours</span>
+            </div>
+            <h3 class="carte-article__titre">Qu’est-ce qu’une stratégie cross-canal ?</h3>
+            <p class="carte-article__description">Définition, enjeux et exemples pour construire des parcours cohérents d’un canal à l’autre.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/quest-ce-quune-strategie-cross-canal/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : Qu’est-ce qu’une stratégie cross-canal ? (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">6 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="responsable">
+          <img class="carte-article__visuel" src="images/articles/persuasive-patterns.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2024-06-26">26 juin 2024</time>
+              <span class="carte-article__theme">Design responsable</span>
+            </div>
+            <h3 class="carte-article__titre">Maximiser l’impact du design UX avec les persuasive design patterns</h3>
+            <p class="carte-article__description">Les techniques qui influencent les comportements, et la frontière à ne pas franchir avec les dark patterns.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/maximiser-limpact-du-design-ux-avec-les-persuasive-design-patterns/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : Maximiser l’impact du design UX avec les persuasive design patterns (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">8 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="tendances">
+          <img class="carte-article__visuel" src="images/articles/couteau-suisse.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2025-04-08">8 avr. 2025</time>
+              <span class="carte-article__theme">Tendances</span>
+            </div>
+            <h3 class="carte-article__titre">Évitez l’effet couteau suisse : pourquoi la simplicité gagne face aux super-apps en Occident</h3>
+            <p class="carte-article__description">Quand un produit veut tout faire, il devient confus : pourquoi la simplicité l’emporte.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/evitez-leffet-couteau-suisse-pourquoi-la-simplicite-gagne-face-aux-super-apps-en-occident/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : Évitez l’effet couteau suisse : pourquoi la simplicité gagne face aux super-apps en Occident (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">3 min de lecture</span>
+            </p>
+          </div>
+        </li>
+        <li class="carte-article" data-theme="recherche">
+          <img class="carte-article__visuel" src="images/articles/retroaction.jpg" alt="" width="384" height="240" loading="lazy">
+          <div class="carte-article__corps">
+            <div class="carte-article__meta">
+              <time class="carte-article__date" datetime="2024-11-19">19 nov. 2024</time>
+              <span class="carte-article__theme">Recherche et méthodes</span>
+            </div>
+            <h3 class="carte-article__titre">L’importance de la rétroaction dans les expériences utilisateurs</h3>
+            <p class="carte-article__description">Pourquoi les retours utilisateurs comptent, et comment les intégrer dans un produit numérique.</p>
+            <p class="carte-article__pied">
+              <a class="lien-externe ligne-article__lien" href="https://www.ux-republic.com/importance-retroaction-ux/" target="_blank" rel="noopener">Lire sur UX Republic<span class="visuellement-cache"> : L’importance de la rétroaction dans les expériences utilisateurs (site externe, nouvel onglet)</span> <img src="images/lien-externe-rubis.svg" alt="" width="14" height="14"></a>
+              <span class="carte-article__duree">5 min de lecture</span>
+            </p>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+
+  </main>
+
+  <!-- =====================================================
+       PIED DE PAGE (composant Figma « Layout/Footer »)
+       ===================================================== -->
+  <footer class="footer">
+    <div class="footer__cta">
+      <p class="footer__dispo">Ouverte à un poste de product designer en CDI, à Paris ou en hybride</p>
+      <h2 class="footer__titre">Construisons quelque chose<br> qui compte, ensemble.</h2>
+      <a class="footer__email" href="mailto:anaellestaelen@gmail.com">anaellestaelen@gmail.com</a>
+    </div>
+    <div class="footer__bas">
+      <p>© 2026 Anaëlle Staelen, product designer à Paris</p>
+      <ul class="footer__liens">
+        <!-- À FAIRE : mettre l'adresse de ton profil LinkedIn -->
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="cv-anaelle-staelen.pdf">Mon CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Filtre SVG : dessine le contour blanc « autocollant » autour de la photo
+       (8 ombres blanches décalées, comme dans Figma). Invisible en soi. -->
+  <svg class="visuellement-cache" aria-hidden="true" focusable="false">
+    <filter id="contour-blanc" primitiveUnits="objectBoundingBox" x="-0.1" y="-0.1" width="1.2" height="1.2">
+      <feOffset in="SourceAlpha" dx="-0.0237" dy="0.0085" result="o1"/>
+      <feOffset in="SourceAlpha" dx="-0.0184" dy="0.0149" result="o2"/>
+      <feOffset in="SourceAlpha" dx="-0.0105" dy="0.0191" result="o3"/>
+      <feOffset in="SourceAlpha" dx="0" dy="0.0213" result="o4"/>
+      <feOffset in="SourceAlpha" dx="0.0105" dy="0.0191" result="o5"/>
+      <feOffset in="SourceAlpha" dx="0.0184" dy="0.0149" result="o6"/>
+      <feOffset in="SourceAlpha" dx="0.0237" dy="0.0085" result="o7"/>
+      <feOffset in="SourceAlpha" dx="0.0263" dy="0" result="o8"/>
+      <feMerge result="ombres">
+        <feMergeNode in="o1"/><feMergeNode in="o2"/><feMergeNode in="o3"/><feMergeNode in="o4"/>
+        <feMergeNode in="o5"/><feMergeNode in="o6"/><feMergeNode in="o7"/><feMergeNode in="o8"/>
+      </feMerge>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="ombres" operator="in" result="contour"/>
+      <feMerge>
+        <feMergeNode in="contour"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </svg>
+
+</body>
+</html>
