@@ -71,6 +71,6 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 
 ## Reste à faire (repéré par `À FAIRE` dans le code)
 
-- Liens des études de cas, des articles UX Republic, du replay YouTube et du profil LinkedIn.
+- Liens des études de cas et du profil LinkedIn.
 - Ajouter le PDF du CV (`cv-anaelle-staelen.pdf`) et son poids dans le nom accessible.
 - Pages suivantes : études de cas, page « Articles et talks ».
