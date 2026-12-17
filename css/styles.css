@@ -615,7 +615,8 @@ body.menu-ouvert {
   /* Écart entre deux logos et hauteur des logos (mobile) */
   --clients-ecart: 72px;
   --clients-hauteur-logo: 44px;
-  --clients-fondu: 40px;
+  --clients-fondu: 40px;      /* espace avant le premier logo */
+  --clients-zone-fondu: 64px; /* largeur du fondu progressif sur chaque bord */
 
   display: flex;
   flex-direction: column;
@@ -703,7 +704,25 @@ body.menu-ouvert {
   overflow: hidden;
 }
 
-/* Fondu blanc sur les bords gauche et droit (décoratif) */
+/* Fondu progressif sur les bords gauche et droit (décoratif).
+   1. Le « masque » rend les logos de plus en plus transparents vers les bords
+      (seule la transparence du masque compte, pas sa couleur).
+   2. Une couche de flou par côté : flou fort tout au bord, qui diminue
+      doucement jusqu'à disparaître vers l'intérieur (son propre masque). */
+.clients__defilement {
+  --masque-plein: var(--figue-blanc);
+  -webkit-mask-image: linear-gradient(to right,
+    transparent,
+    var(--masque-plein) var(--clients-zone-fondu),
+    var(--masque-plein) calc(100% - var(--clients-zone-fondu)),
+    transparent);
+  mask-image: linear-gradient(to right,
+    transparent,
+    var(--masque-plein) var(--clients-zone-fondu),
+    var(--masque-plein) calc(100% - var(--clients-zone-fondu)),
+    transparent);
+}
+
 .clients__defilement::before,
 .clients__defilement::after {
   content: "";
@@ -711,12 +730,11 @@ body.menu-ouvert {
   z-index: 1;
   top: 0;
   bottom: 0;
-  width: var(--clients-fondu);
-  background: linear-gradient(to right,
-    var(--color-bg-default),
-    color-mix(in srgb, var(--color-bg-default) 75%, transparent) 45%,
-    transparent);
-  backdrop-filter: blur(2px);
+  width: var(--clients-zone-fondu);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to right, var(--masque-plein), transparent);
+  mask-image: linear-gradient(to right, var(--masque-plein), transparent);
   pointer-events: none;
 }
 
@@ -726,7 +744,7 @@ body.menu-ouvert {
 
 .clients__defilement::after {
   right: 0;
-  transform: scaleX(-1); /* même dégradé, retourné */
+  transform: scaleX(-1); /* même effet, retourné */
 }
 
 /* La piste avance vers la gauche (déplacement réglé par js/clients.js) */
@@ -783,6 +801,7 @@ body.menu-ouvert {
     --clients-ecart: 120px;
     --clients-hauteur-logo: 40px;
     --clients-fondu: 56px;
+    --clients-zone-fondu: 112px;
 
     align-items: flex-end; /* la pastille de boutons se place à droite */
     gap: 8px;
