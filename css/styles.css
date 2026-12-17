@@ -1167,14 +1167,6 @@ body.menu-ouvert {
   gap: 16px;
 }
 
-/* Numéros « 01, 02, 03 » : seulement en mobile */
-.approche__numero {
-  font: 400 24px/1.15 var(--font-titre);
-  font-variation-settings: var(--reglages-fraunces);
-  letter-spacing: -0.005em;
-  color: var(--color-text-brand);
-}
-
 .approche__titre {
   font: 400 30px/1.1 var(--font-titre);
   font-variation-settings: var(--reglages-fraunces);
@@ -1200,10 +1192,6 @@ body.menu-ouvert {
 
   .approche__etape {
     flex: 1;
-  }
-
-  .approche__numero {
-    display: none;
   }
 
   /* Desktop : Heading/M */
