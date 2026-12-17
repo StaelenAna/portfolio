@@ -609,6 +609,210 @@ body.menu-ouvert {
 }
 
 
+/* ---------- 5 bis. Clients (maquette « Clients » et « Clients · Mobile ») ---------- */
+
+.clients {
+  /* Écart entre deux logos et hauteur des logos (mobile) */
+  --clients-ecart: 72px;
+  --clients-hauteur-logo: 44px;
+  --clients-fondu: 40px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px var(--marge);
+}
+
+.clients__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Bloc de gauche : photos d'équipe + texte */
+.clients__presentation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Pastille rose clair avec les photos qui se chevauchent */
+.clients__avatars {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 999px;
+  background: var(--color-bg-surface);
+}
+
+.clients__avatars img,
+.clients__badge {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-bg-default); /* liseré blanc autour de chaque rond */
+  border-radius: 50%;
+}
+
+.clients__avatars img {
+  margin-right: -12px; /* chevauchement des photos */
+  object-fit: cover;
+}
+
+.clients__badge {
+  position: relative; /* passe au-dessus de la dernière photo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-default);
+  /* Taille sans style Figma nommé : DM Sans Medium 12 / 140 % / +4 % */
+  font: 500 12px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: 0.04em;
+  color: var(--color-text-primary);
+}
+
+.clients__texte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--color-text-secondary);
+}
+
+.clients__titre {
+  /* Body/M en gras (DM Sans Bold 16 / 155 %) */
+  font: var(--style-body-m);
+  font-variation-settings: var(--reglages-dm-sans);
+  font-weight: 700;
+}
+
+.clients__sous-titre {
+  /* Body/M en italique */
+  font: var(--style-body-m);
+  font-variation-settings: var(--reglages-dm-sans);
+  font-style: italic;
+}
+
+/* Zone de défilement : on ne voit que ce qui est à l'intérieur */
+.clients__defilement {
+  position: relative;
+  height: 64px;
+  overflow: hidden;
+}
+
+/* Fondu blanc sur les bords gauche et droit (décoratif) */
+.clients__defilement::before,
+.clients__defilement::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: var(--clients-fondu);
+  background: linear-gradient(to right,
+    var(--color-bg-default),
+    color-mix(in srgb, var(--color-bg-default) 75%, transparent) 45%,
+    transparent);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+.clients__defilement::before {
+  left: 0;
+}
+
+.clients__defilement::after {
+  right: 0;
+  transform: scaleX(-1); /* même dégradé, retourné */
+}
+
+/* La piste avance vers la gauche (déplacement réglé par js/clients.js) */
+.clients__piste {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: var(--clients-fondu);
+  will-change: transform;
+}
+
+.clients__logos {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--clients-ecart);
+  /* Même écart après le dernier logo : la copie s'enchaîne sans à-coup */
+  padding-right: var(--clients-ecart);
+}
+
+.clients__logo {
+  width: auto;
+  height: var(--clients-hauteur-logo);
+}
+
+/* Pastille sombre avec les 3 boutons */
+.clients__controles {
+  display: flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--color-bg-inverse);
+}
+
+.clients__controles[hidden] {
+  display: none;
+}
+
+.clients__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.clients__bouton:hover {
+  background: color-mix(in srgb, var(--figue-blanc) 15%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .clients {
+    --clients-ecart: 120px;
+    --clients-hauteur-logo: 40px;
+    --clients-fondu: 56px;
+
+    align-items: flex-end; /* la pastille de boutons se place à droite */
+    gap: 8px;
+    padding-block: 40px;
+  }
+
+  .clients__contenu {
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .clients__presentation {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .clients__texte {
+    width: 300px;
+  }
+
+  .clients__defilement {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+
 /* ---------- 6. Titres de section ---------- */
 
 /* Mobile : 30 px (taille propre à la maquette mobile) */

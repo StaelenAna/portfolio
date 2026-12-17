@@ -33,7 +33,7 @@
   <!-- Polices de la maquette Figma (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Instrument+Serif&display=swap">
 
   <!-- 1. Les couleurs et styles de texte de Figma, 2. la mise en page -->
   <link rel="stylesheet" href="css/tokens.css">
@@ -41,6 +41,7 @@
 
   <!-- Le menu (ouvrir / fermer). « defer » = chargé après le HTML -->
   <script src="js/menu.js" defer></script>
+  <script src="js/clients.js" defer></script>
 </head>
 <body>
 
@@ -205,6 +206,61 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CLIENTS (maquette Figma « Clients » / « Clients · Mobile »)
+         Logos qui défilent lentement en boucle, avec un fondu sur les bords.
+         Accessibilité : boutons précédent / pause / suivant (js/clients.js),
+         pas de défilement automatique si la personne a demandé à réduire
+         les animations (réglage « prefers-reduced-motion » de l'appareil).
+         ===================================================== -->
+    <section class="clients" aria-labelledby="titre-clients">
+      <div class="clients__contenu">
+
+        <div class="clients__presentation">
+          <!-- Photos d'équipe : décoratives, cachées aux lecteurs d'écran -->
+          <div class="clients__avatars" aria-hidden="true">
+            <img src="images/clients/equipe-1.jpg" alt="" width="44" height="44">
+            <img src="images/clients/equipe-2.jpg" alt="" width="44" height="44">
+            <img src="images/clients/equipe-3.jpg" alt="" width="44" height="44">
+            <span class="clients__badge">+100</span>
+          </div>
+          <div class="clients__texte">
+            <h2 class="clients__titre" id="titre-clients">Ensemble, c’est mieux</h2>
+            <p class="clients__sous-titre">Équipes projet, métiers et utilisateurs, à chaque étape.</p>
+          </div>
+        </div>
+
+        <!-- Zone de défilement : la « piste » contient la liste des logos ;
+             le JavaScript ajoute une copie de la liste pour faire la boucle. -->
+        <div class="clients__defilement">
+          <div class="clients__piste">
+            <ul class="clients__logos" aria-label="Quelques clients">
+            <li><img class="clients__logo" src="images/clients/cea.svg" alt="CEA" width="40" height="40"></li>
+            <li><img class="clients__logo" src="images/clients/eau.svg" alt="L’eau d’Île-de-France" width="59" height="41"></li>
+            <li><img class="clients__logo" src="images/clients/biocoop.svg" alt="Biocoop" width="106" height="40"></li>
+            <li><img class="clients__logo" src="images/clients/gan.svg" alt="Gan Assurances" width="40" height="40"></li>
+            <li><img class="clients__logo" src="images/clients/renault.svg" alt="Renault Digital" width="82" height="40"></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Boutons du défilement (pastille sombre). Cachés tant que le
+           JavaScript n'est pas chargé : sans lui, les logos restent fixes. -->
+      <div class="clients__controles" role="group" aria-label="Défilement des logos" hidden>
+        <button class="clients__bouton" type="button" data-action="precedent" aria-label="Logo précédent">
+          <img src="images/clients/precedent.svg" alt="" width="20" height="20">
+        </button>
+        <button class="clients__bouton" type="button" data-action="pause" aria-label="Mettre en pause le défilement">
+          <img src="images/clients/pause.svg" alt="" width="20" height="20">
+        </button>
+        <button class="clients__bouton" type="button" data-action="suivant" aria-label="Logo suivant">
+          <img src="images/clients/suivant.svg" alt="" width="20" height="20">
+        </button>
       </div>
     </section>
 

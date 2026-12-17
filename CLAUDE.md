@@ -37,7 +37,8 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
   - `js/menu.js` : ouverture et fermeture des menus (toutes les pages)
   - `js/etude-de-cas.js` : sommaire (repliable en mobile, partie en cours) et carrousels d'écrans
   - `js/articles.js` : filtres par thème de la page « Articles et talks »
-  - `images/` : images et icônes exportées de Figma (`images/cea/`, `images/biocoop/` et `images/veolia/` pour les études de cas, `images/articles/` pour les visuels des articles)
+  - `js/clients.js` : défilement des logos clients de l'accueil (boucle, boutons précédent / pause / suivant)
+  - `images/` : images et icônes exportées de Figma (`images/cea/`, `images/biocoop/` et `images/veolia/` pour les études de cas, `images/articles/` pour les visuels des articles, `images/clients/` pour les logos clients, photos d'équipe et icônes des boutons)
   - `favicon.ico`, `images/favicon.png`, `images/apple-touch-icon.png` : l'icône du site (« A » orchidée sur fond aubergine)
   - `images/partage/` : les images d'aperçu (1200 × 630) affichées quand on partage une page sur LinkedIn ou dans une messagerie
   - `cv-anaelle-staelen.pdf` : le CV
@@ -76,6 +77,7 @@ Ce fichier donne à Claude les règles du projet. Il est lu automatiquement au d
 - Mobile : bouton « Menu » qui ouvre un menu plein écran.
 - Lien « Mon CV (PDF) » : ouvre le PDF (`cv-anaelle-staelen.pdf`) dans un nouvel onglet (`target="_blank" rel="noopener"`, choix d'Anaëlle), sans attribut `download`. Nom accessible = « Mon CV (PDF, 2,7 Mo) (nouvel onglet) » (poids et « nouvel onglet » en texte `visuellement-cache`). Si le CV change, mettre à jour son poids sur toutes les pages.
 - Liens externes (articles, YouTube, LinkedIn…) : ils s'ouvrent dans un nouvel onglet (`target="_blank" rel="noopener"`). Icône décorative (`alt=""`), et « (site externe, nouvel onglet) » ajouté au nom accessible (texte `visuellement-cache`).
+- Logos clients (accueil) : défilement lent en boucle, avec une pastille sombre de 3 boutons (`aria-label` « Logo précédent », « Mettre en pause le défilement » / « Reprendre le défilement », « Logo suivant »). Pas de défilement automatique si `prefers-reduced-motion` ; pause au survol. La copie de la liste qui sert à la boucle est en `aria-hidden="true"` (logos lus une seule fois). Sans JavaScript, les logos restent fixes et les boutons cachés.
 - Filtres de la page « Articles et talks » : de vrais `<button>` avec `aria-pressed` (« true » sur le filtre choisi) ; le nombre de contenus est annoncé en `aria-live="polite"`. Le lien « Articles » de la page en cours porte `aria-current="page"`.
 - Ligne article et carte article : **seul le lien « Lire sur UX Republic » est cliquable** (choix d'Anaëlle, différent du composant Figma où le titre était le lien). Le titre de l'article est ajouté au nom accessible en texte `visuellement-cache`, pour que chaque lien ait un nom unique. Survol = soulignement plus épais ; focus = contour rubis 2 px.
 - Focus visible partout : anneau 2 px blanc + 3 px rubis.
