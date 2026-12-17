@@ -33,6 +33,11 @@
   --color-border-subtle: var(--figue-rose-clair);  /* filets très discrets */
   --color-border-default: var(--figue-rose-filet); /* filets du tableau */
   --color-neutral-cream: #faf6f3;                  /* fond crème des cartes */
+  --color-bg-brand: var(--figue-rubis);            /* carte « Besoin d'en voir plus ? » */
+  --color-text-on-inverse-secondary: var(--figue-orchidee); /* petit texte sur fond aubergine */
+
+  /* Ombre des cartes « Plus de projets » (Figma : 0 16 36, #140F1F à 12 %) */
+  --ombre-carte: 0 16px 36px rgb(20 15 31 / 0.12);
 
   /* Couleur sans variable dans Figma : bordure des captures d'écran du carrousel */
   --bordure-capture: #e2d6d1;
@@ -95,4 +100,8 @@
      navigation, étiquettes, informations sous les titres) */
   --style-label: 500 16px/1.4 var(--font-texte);
   --style-label-ls: 0.02em;
+
+  /* Label/S : DM Sans Medium 12 / 140 % / +4 % (petits surtitres en capitales) */
+  --style-label-s: 500 12px/1.4 var(--font-texte);
+  --style-label-s-ls: 0.04em;
 }

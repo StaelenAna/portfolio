@@ -926,6 +926,167 @@ body.menu-ouvert {
 }
 
 
+/* ---------- 7 bis. Plus de projets (maquette « Plus de projets — cartes ») ---------- */
+
+/* La case de la grille : les deux cartes y sont placées librement */
+.plus-projets {
+  position: relative;
+  height: 390px;
+}
+
+.plus-projets__carte {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  /* Mobile : 290 px, mais jamais plus large que la case moins 40 px */
+  width: min(290px, 100% - 40px);
+  height: 330px;
+  padding: 24px;
+  border-radius: 28px;
+  box-shadow: var(--ombre-carte);
+}
+
+/* Carte de derrière (aubergine), inclinée vers la droite.
+   « translate » place son centre ; « rotate » l'incline. */
+.plus-projets__carte--chargement {
+  gap: 14px;
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-inverse);
+  /* Centre à 50,6 % de la largeur et 219 px du haut (maquette mobile) */
+  left: 50.6%;
+  top: 219px;
+  transform: translate(-50%, -50%) rotate(6deg);
+}
+
+/* Carte de devant (rubis), légèrement inclinée vers la gauche */
+.plus-projets__carte--contact {
+  justify-content: space-between;
+  background: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+  /* Centre à 47 % de la largeur et 186 px du haut (maquette mobile) */
+  left: 47%;
+  top: 186px;
+  transform: translate(-50%, -50%) rotate(-2deg);
+}
+
+/* Petit surtitre en capitales (Label/S) */
+.plus-projets__surtitre {
+  font: var(--style-label-s);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: var(--style-label-s-ls);
+  text-transform: uppercase;
+}
+
+.plus-projets__carte--chargement .plus-projets__surtitre {
+  color: var(--color-text-on-inverse-secondary);
+}
+
+.plus-projets__carte--contact .plus-projets__surtitre {
+  opacity: 0.8;
+}
+
+.plus-projets__texte {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* « Besoin d'en voir plus ? » : Heading/S */
+.plus-projets__titre {
+  max-width: 168px;
+  font: var(--style-heading-s);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-s-ls);
+}
+
+/* « Nouveaux projets en chargement… » et « 70% » : Heading/XS */
+.plus-projets__titre--petit,
+.plus-projets__pourcentage {
+  font: var(--style-heading-xs);
+  font-variation-settings: var(--reglages-fraunces);
+  letter-spacing: var(--style-heading-xs-ls);
+}
+
+/* Carte « en chargement » : le bloc de texte fait 160 px de haut (maquette),
+   le pourcentage et la barre viennent juste en dessous */
+.plus-projets__texte--chargement {
+  gap: 0;
+  min-height: 160px;
+}
+
+.plus-projets__progression {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plus-projets__pourcentage {
+  text-align: right;
+}
+
+.plus-projets__barre {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--figue-blanc) 20%, transparent);
+  overflow: hidden;
+}
+
+.plus-projets__remplissage {
+  width: 68%; /* 165 px sur 242 dans la maquette */
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-text-on-inverse);
+}
+
+/* Bouton blanc « Prendre contact » (lien vers l'e-mail) */
+.plus-projets__bouton {
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 999px;
+  background: var(--color-bg-default);
+  color: var(--color-text-brand);
+  /* Taille sans style Figma nommé : DM Sans Bold 14 / 140 % / +2 % */
+  font: 700 14px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.plus-projets__bouton:hover {
+  background: var(--color-bg-surface);
+}
+
+@media (min-width: 1024px) {
+  /* Desktop : même hauteur que les visuels des projets (420 px) */
+  .plus-projets {
+    height: 420px;
+    min-width: 0; /* la case ne doit jamais élargir sa colonne */
+    /* Collée en haut de la ligne, comme le visuel de la carte Veolia
+       (sans ça, la case s'étire et élargit sa colonne) */
+    align-self: start;
+  }
+
+  .plus-projets__carte {
+    width: 216px;
+  }
+
+  /* Positions de la maquette desktop (case de 620 × 420) */
+  .plus-projets__carte--chargement {
+    left: 67.4%;
+    top: 50.1%;
+  }
+
+  .plus-projets__carte--contact {
+    left: 34.5%;
+    top: 45.3%;
+    transform: translate(-50%, -50%) rotate(-1.76deg);
+  }
+}
+
+
 /* ---------- 8. Articles & webinaires ---------- */
 
 .articles {
