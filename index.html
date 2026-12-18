@@ -42,6 +42,7 @@
   <!-- Le menu (ouvrir / fermer). « defer » = chargé après le HTML -->
   <script src="js/menu.js" defer></script>
   <script src="js/clients.js" defer></script>
+  <script src="js/plus-projets.js" defer></script>
 </head>
 <body>
 
@@ -294,27 +295,41 @@
         </li>
         <!-- Plus de projets (maquette « Plus de projets — cartes ») :
              deux cartes inclinées qui se superposent, dans la 4e case de la grille.
-             La carte « en chargement » est derrière : elle est écrite en premier. -->
+             La carte « en chargement » est derrière : elle est écrite en premier.
+             En mobile, on les fait glisser avec le doigt pour les échanger (js/plus-projets.js). -->
         <li class="plus-projets">
-          <div class="plus-projets__carte plus-projets__carte--chargement">
-            <div class="plus-projets__texte plus-projets__texte--chargement">
-              <p class="plus-projets__surtitre">Bientôt en ligne</p>
-              <p class="plus-projets__titre plus-projets__titre--petit">Nouveaux projets en chargement…</p>
-            </div>
-            <div class="plus-projets__progression">
-              <p class="plus-projets__pourcentage">70%</p>
-              <!-- Barre décorative : le pourcentage est déjà écrit juste au-dessus -->
-              <div class="plus-projets__barre" aria-hidden="true">
-                <div class="plus-projets__remplissage"></div>
+          <div class="plus-projets__pile">
+            <div class="plus-projets__carte plus-projets__carte--chargement">
+              <div class="plus-projets__texte plus-projets__texte--chargement">
+                <p class="plus-projets__surtitre">Bientôt en ligne</p>
+                <p class="plus-projets__titre plus-projets__titre--petit">Nouveaux projets en chargement…</p>
+              </div>
+              <div class="plus-projets__progression">
+                <p class="plus-projets__pourcentage">70%</p>
+                <!-- Barre décorative : le pourcentage est déjà écrit juste au-dessus -->
+                <div class="plus-projets__barre" aria-hidden="true">
+                  <div class="plus-projets__remplissage"></div>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="plus-projets__carte plus-projets__carte--contact">
-            <div class="plus-projets__texte">
-              <p class="plus-projets__surtitre">Et bien d’autres</p>
-              <h3 class="plus-projets__titre">Besoin d’en voir plus ?</h3>
+            <div class="plus-projets__carte plus-projets__carte--contact">
+              <div class="plus-projets__texte">
+                <p class="plus-projets__surtitre">Et bien d’autres</p>
+                <h3 class="plus-projets__titre">Besoin d’en voir plus ?</h3>
+              </div>
+              <a class="plus-projets__bouton" href="mailto:anaellestaelen@gmail.com">Prendre contact</a>
             </div>
-            <a class="plus-projets__bouton" href="mailto:anaellestaelen@gmail.com">Prendre contact</a>
+          </div>
+          <!-- Boutons pour échanger les cartes sans glisser le doigt (clavier, lecteur d'écran).
+               Cachés sans JavaScript et en desktop. -->
+          <div class="plus-projets__controles" role="group" aria-label="Cartes « Plus de projets »" hidden>
+            <button class="clients__bouton" type="button" data-sens="precedent" aria-label="Carte précédente">
+              <img src="images/clients/precedent.svg" alt="" width="20" height="20">
+            </button>
+            <p class="plus-projets__compteur" aria-live="polite">Carte 1 sur 2</p>
+            <button class="clients__bouton" type="button" data-sens="suivant" aria-label="Carte suivante">
+              <img src="images/clients/suivant.svg" alt="" width="20" height="20">
+            </button>
           </div>
         </li>
       </ul>
