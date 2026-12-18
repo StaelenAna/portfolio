@@ -858,6 +858,8 @@ body.menu-ouvert {
   flex-direction: column;
   gap: 32px;
   padding: 56px var(--marge) 40px;
+  /* Une carte « Plus de projets » jetée sur le côté ne fait pas défiler la page */
+  overflow-x: clip;
 }
 
 .projets__grille {
@@ -928,10 +930,22 @@ body.menu-ouvert {
 
 /* ---------- 7 bis. Plus de projets (maquette « Plus de projets — cartes ») ---------- */
 
-/* La case de la grille : les deux cartes y sont placées librement */
+/* La case de la grille : la pile de cartes, puis (en mobile) la pastille de boutons */
 .plus-projets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* La pile : les deux cartes y sont placées librement.
+   « pan-y » : le doigt fait toujours défiler la page de haut en bas,
+   mais un geste de gauche à droite est donné au JavaScript (glisser les cartes). */
+.plus-projets__pile {
   position: relative;
+  width: 100%;
   height: 390px;
+  touch-action: pan-y;
 }
 
 .plus-projets__carte {
@@ -946,6 +960,11 @@ body.menu-ouvert {
   padding: 24px;
   border-radius: 28px;
   box-shadow: var(--ombre-carte);
+  /* « translate » place le centre de la carte, « --glisse » la décale quand on
+     la fait glisser avec le doigt, « --angle » l'incline */
+  transform: translate(-50%, -50%) translateX(var(--glisse, 0px)) rotate(var(--angle));
+  /* Quand les cartes changent de place, elles glissent en douceur */
+  transition: left 0.45s ease, top 0.45s ease, transform 0.45s ease;
 }
 
 /* Carte de derrière (aubergine), inclinée vers la droite.
@@ -957,7 +976,8 @@ body.menu-ouvert {
   /* Centre à 50,6 % de la largeur et 219 px du haut (maquette mobile) */
   left: 50.6%;
   top: 219px;
-  transform: translate(-50%, -50%) rotate(6deg);
+  --angle: 6deg;
+  z-index: 1;
 }
 
 /* Carte de devant (rubis), légèrement inclinée vers la gauche */
@@ -968,7 +988,8 @@ body.menu-ouvert {
   /* Centre à 47 % de la largeur et 186 px du haut (maquette mobile) */
   left: 47%;
   top: 186px;
-  transform: translate(-50%, -50%) rotate(-2deg);
+  --angle: -2deg;
+  z-index: 2;
 }
 
 /* Petit surtitre en capitales (Label/S) */
@@ -1059,10 +1080,70 @@ body.menu-ouvert {
   background: var(--color-bg-surface);
 }
 
+/* Pendant que le doigt tire la carte, elle le suit sans délai */
+.plus-projets--glisse .plus-projets__carte {
+  transition: none;
+  user-select: none; /* pas de sélection de texte pendant le geste */
+}
+
+/* Pastille sombre « précédente / Carte 1 sur 2 / suivante »
+   (mêmes boutons ronds que la section Clients) */
+.plus-projets__controles {
+  display: flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--color-bg-inverse);
+}
+
+.plus-projets__controles[hidden] {
+  display: none;
+}
+
+/* Compteur : pas de style Figma nommé, DM Sans Medium 14 */
+.plus-projets__compteur {
+  padding-inline: 8px;
+  font: 500 14px/1.4 var(--font-texte);
+  font-variation-settings: var(--reglages-dm-sans);
+  color: var(--color-text-on-inverse);
+}
+
+/* Mobile uniquement : cartes échangées, la carte « en chargement » passe devant */
+@media (max-width: 1023.98px) {
+  .plus-projets--inverse .plus-projets__carte--chargement {
+    left: 47%;
+    top: 186px;
+    --angle: -2deg;
+    z-index: 2;
+  }
+
+  .plus-projets--inverse .plus-projets__carte--contact {
+    left: 50.6%;
+    top: 219px;
+    --angle: 6deg;
+    z-index: 1;
+  }
+}
+
+/* Si la personne a demandé moins d'animations : les cartes changent de place sans glisser */
+@media (prefers-reduced-motion: reduce) {
+  .plus-projets__carte {
+    transition: none;
+  }
+}
+
 @media (min-width: 1024px) {
   /* Desktop : même hauteur que les visuels des projets (420 px) */
-  .plus-projets {
+  .plus-projets__pile {
     height: 420px;
+  }
+
+  /* En desktop, on ne fait pas glisser les cartes : pas de boutons */
+  .plus-projets__controles {
+    display: none;
+  }
+
+  .plus-projets {
     min-width: 0; /* la case ne doit jamais élargir sa colonne */
     /* Collée en haut de la ligne, comme le visuel de la carte Veolia
        (sans ça, la case s'étire et élargit sa colonne) */
@@ -1082,7 +1163,7 @@ body.menu-ouvert {
   .plus-projets__carte--contact {
     left: 34.5%;
     top: 45.3%;
-    transform: translate(-50%, -50%) rotate(-1.76deg);
+    --angle: -1.76deg;
   }
 }
 
